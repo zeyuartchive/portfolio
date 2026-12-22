@@ -245,8 +245,8 @@ function show(i,study){
  if(id==='before'&&typeof beforeOne!=='undefined')releaseProject=beforeOne.mount(dialog)
  if(id==='water')releaseProject=bindWaterLoop()
  if(id==='linger'){
-  const lift=bindLingerLift(dialog), pleats=bindLingerPleats(dialog)
-  releaseProject=()=>{lift();pleats()}
+  const film=bindLingerFilm(dialog), lift=bindLingerLift(dialog), pleats=bindLingerPleats(dialog)
+  releaseProject=()=>{film();lift();pleats()}
   bindLingerFeed(dialog)
  }
  if(typeof openingLayout!=='undefined'){
@@ -256,7 +256,7 @@ function show(i,study){
    openingLayout.observe(dialog)
   }
  }
- const movie=dialog.querySelector('video')
+ const movie=id==='linger'?null:dialog.querySelector('video')
  if(movie&&!document.body.classList.contains('paused')){
    movie.muted=true
    movie.play().catch(()=>{})

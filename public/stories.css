@@ -209,6 +209,47 @@ dialog:has(.story.linger) #title:focus{outline:none}
  .story.linger > picture:first-child img{aspect-ratio:.92;object-fit:cover;object-position:50% 54%}
 }
 
+/* The film and its controls fit between the fixed project navigation bars. */
+.linger-film{
+ --ratio:calc(16 / 9);
+ --height:max(160px,100svh - 200px);
+ width:min(100%,calc(var(--height) * var(--ratio)));
+ margin:var(--space) auto calc(var(--space) * .68);
+}
+.linger-film.tall{--ratio:calc(9 / 16)}
+.linger-film video{aspect-ratio:var(--ratio);max-height:none;cursor:pointer;background:#cbdbea}
+.linger-film .film-tools{
+ display:flex;align-items:center;padding-top:4px;
+ min-width:min(280px,90vw);position:relative;left:50%;transform:translateX(-50%)
+}
+.linger-film .film-tools button{
+ height:44px;min-width:44px;touch-action:manipulation;line-height:1;
+ font-size:clamp(13px,1vw,18px);letter-spacing:-.025em;white-space:nowrap
+}
+.linger-film .film-tools svg{display:block}
+.linger-film .film-screen svg{margin-left:auto}
+.linger-film .film-sound{margin-left:clamp(15px,1.6vw,30px)}
+dialog:not(.study) .linger-film .film-tools button:is(:hover,:focus-visible){background:none;color:var(--m)}
+.linger-film:not([data-state="playing"]) .stop,
+.linger-film:not([data-state="paused"]) .start,
+.linger-film:not([data-state="ended"]) .again{display:none}
+.linger-film input{
+ flex:1;min-width:0;width:0;height:44px;margin:0;padding:0;border:0;cursor:pointer;
+ appearance:none;-webkit-appearance:none;
+ background:linear-gradient(to right,var(--light) var(--played,0%),#666 var(--played,0%)) center / 100% 2px no-repeat;
+}
+.linger-film input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:8px;height:8px;border-radius:50%;background:var(--light)}
+.linger-film input::-moz-range-thumb{width:8px;height:8px;border-radius:50%;background:var(--light);border:none}
+.linger-film:fullscreen{background:var(--night);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.linger-film:fullscreen :is(video,.film-tools){width:min(100%,calc((100dvh - 52px - env(safe-area-inset-bottom)) * var(--ratio)))}
+.linger-film:fullscreen .film-tools{position:static;transform:none}
+/* The site's custom cursor is outside the fullscreen layer. */
+html.sun-active .linger-film:fullscreen{cursor:auto!important}
+html.sun-active .linger-film:fullscreen :is(video,button,button *,input){cursor:pointer!important}
+@media(max-width:760px){
+ .linger-film{--height:max(160px,100svh - 184px)}
+}
+
 /* Keep the space between photographs transparent on both layouts. */
 .linger-pair{position:relative;isolation:isolate}
 .linger-pair img{

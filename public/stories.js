@@ -33,6 +33,7 @@ const stories = {
   },
   sequence:[
    ["01", 1080, 1200, "Sweet Cherry gift box, a scalloped table paper and a White Peach invitation in afternoon light."],
+   ["film"],
    ["02", 1120, 670, "A pair of cherries caught in a white net, beside the drawing woven from the same pattern."],
    ["06"],
    ["editions", 1280, 680, "I. Sweet Cherry, Morello on Glace. II. White Peach, Iris on Shell. III. Comice Pear, Yew on Pollen."],
@@ -260,6 +261,112 @@ function glossierGuide(picture){
     ${colors.map(([name,hex])=>`<div style="background:${hex}"><span>${name}</span><span>${hex}</span></div>`).join('')}
    </div>
   </div>`
+}
+
+// Pick one cut before requesting any media. Keep it stable if the phone rotates
+// during playback or enters the native fullscreen player.
+function lingerFilm(){
+ const portrait=matchMedia('(max-width:760px) and (orientation:portrait)').matches
+ const src='work/linger/film/velvet-'+(portrait?'9x16':'16x9')
+ return `<div class="linger-film${portrait?' tall':''}" role="group" aria-label="Linger brand film">
+  <video playsinline muted preload="none" poster="${src}.webp" src="${src}.mp4"
+   aria-label="Linger, 15 seconds. Cherries turn into a woven illustration. A gift box opens to reveal paper lace. Electronic music fades with a whispered Linger."></video>
+  <div class="film-tools">
+   <button type="button" class="film-play" aria-label="Play film">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+     <path class="start" d="M3 2L15 9 3 16Z"/>
+     <path class="stop" d="M3 2h4v14H3zm8 0h4v14h-4z"/>
+     <path class="again" d="M2.5 8A6.5 6.5 0 1 1 4 13M2.5 2.5V8h5.4" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    </svg>
+   </button>
+   <input type="range" min="0" max="15" step=".1" value="0" aria-label="Film position in seconds">
+   <button type="button" class="film-sound">Play with sound</button>
+   <button type="button" class="film-screen" aria-label="Enter fullscreen" hidden>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+     <path d="M1.5 6V2H6M12 2h4.5v4M16.5 12v4H12M6 16H1.5v-4"/>
+    </svg>
+   </button>
+  </div>
+ </div>`
+}
+function bindLingerFilm(root){
+ const player=root.querySelector('.linger-film'), video=player.querySelector('video')
+ const play=player.querySelector('.film-play'), sound=player.querySelector('.film-sound')
+ const seek=player.querySelector('input'), expand=player.querySelector('.film-screen')
+ let visible=false,manual=false,heard=false
+ const motionAllowed=()=>!document.body.classList.contains('paused')&&!navigator.connection?.saveData
+ function reflect(){
+  player.dataset.state=video.ended?'ended':video.paused?'paused':'playing'
+  play.setAttribute('aria-label',video.ended?'Replay film':video.paused?'Play film':'Pause film')
+  sound.textContent=video.muted?(heard?'Unmute':'Play with sound'):'Mute'
+ }
+ function progress(){
+  seek.value=video.currentTime
+  seek.style.setProperty('--played',100*video.currentTime/15+'%')
+ }
+ function start(){
+  video.play().catch(reflect)
+ }
+ function toggle(){
+  manual=true
+  if(video.paused)start()
+  else video.pause()
+ }
+ video.muted=true
+ video.onplay=video.onpause=video.onended=video.onvolumechange=reflect
+ video.ontimeupdate=progress
+ video.onclick=play.onclick=toggle
+ sound.onclick=()=>{
+  if(!video.muted){video.muted=true;return}
+  // The first sound request always starts with the opening beat.
+  if(!heard)video.currentTime=0
+  manual=true
+  heard=true
+  video.muted=false
+  start()
+ }
+ seek.oninput=()=>{
+  if(!video.readyState)video.preload='auto'
+  video.currentTime=Number(seek.value)
+  progress()
+ }
+ player.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')e.stopPropagation()
+ }
+ const fullscreen=()=>expand.setAttribute('aria-label',document.fullscreenElement===player?'Exit fullscreen':'Enter fullscreen')
+ expand.hidden=!(document.fullscreenEnabled&&player.requestFullscreen||video.webkitEnterFullscreen)
+ expand.onclick=()=>{
+  if(document.fullscreenElement===player)document.exitFullscreen()
+  else if(document.fullscreenEnabled&&player.requestFullscreen)player.requestFullscreen().catch(()=>{})
+  else video.webkitEnterFullscreen()
+ }
+ function sync(){
+  if(document.hidden||(!visible&&document.fullscreenElement!==player&&!video.webkitDisplayingFullscreen)){
+   video.pause()
+  }else if(!manual&&!video.ended){
+   if(motionAllowed())start()
+   else video.pause()
+  }
+ }
+ const observer=new IntersectionObserver(entries=>{
+  const ratio=entries[entries.length-1].intersectionRatio
+  visible=ratio>=.6||visible&&ratio>=.25
+  sync()
+ },{root,rootMargin:'-62px 0px',threshold:[0,.25,.6]})
+ reflect()
+ observer.observe(video)
+ document.addEventListener('visibilitychange',sync)
+ document.addEventListener('motion',sync)
+ document.addEventListener('fullscreenchange',fullscreen)
+ return ()=>{
+  observer.disconnect()
+  document.removeEventListener('visibilitychange',sync)
+  document.removeEventListener('motion',sync)
+  document.removeEventListener('fullscreenchange',fullscreen)
+  video.pause()
+  video.removeAttribute('src')
+  video.load()
+ }
 }
 
 // A single unboxing scene mirrors the three stages of the Linger shop.
@@ -576,6 +683,7 @@ function bindLingerPleats(root){
 function brandPages(story){
  const panels=story.sequence.map(([id,desktopHeight,mobileHeight,alt,desktopWidth=1920,mobileWidth=960],i)=>{
   if(story===stories.glossier && id==='duo')return glossierDuo()
+  if(id==='film')return lingerFilm()
   if(id==='lift')return lingerLift()
   if(id==='pleats')return lingerPleats()
   if(id==='closing')return `<div class="brand-note linger-closing">
