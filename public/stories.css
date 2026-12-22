@@ -40,6 +40,9 @@ dialog:not(.study) .intro .copy p{font-size:clamp(15px,1.27vw,29px);letter-spaci
 .story .offset{margin-bottom:var(--gap)}
 .story figure:last-child{margin-bottom:0}
 .story.glossier picture{display:block}
+/* Match the two full artwork heights while keeping their original aspect ratios. */
+.glossier .duo-detail{display:grid;grid-template-columns:12fr 11fr;align-items:start}
+.glossier .duo-detail img{min-width:0}
 @media(max-width:760px){
  .story .lead,.story .film{width:100%}
  .story .small{width:88%}
@@ -145,20 +148,20 @@ dialog:has(.poster-reel) .intro{padding-block:3svh}
 
 /* Linger follows the project introduction's two columns and type scale. */
 .story.linger picture{display:block}
-.linger .brand-note{
+:is(.linger,.glossier) .brand-note{
  display:grid;
  grid-template-columns:60% 37%;
  align-items:start;
  justify-content:space-between;
  padding:clamp(48px,5.25vw,112px) 0;
 }
-.linger .brand-note h3{
+:is(.linger,.glossier) .brand-note h3{
  font-size:clamp(26px,2.65vw,56px);
  line-height:1.03;
  letter-spacing:-.055em;
  margin:0;
 }
-.linger .brand-note p{
+:is(.linger,.glossier) .brand-note p{
  font-size:clamp(15px,1.27vw,29px);
  line-height:1.22;
  letter-spacing:-.038em;
@@ -173,9 +176,9 @@ dialog:has(.poster-reel) .intro{padding-block:3svh}
  color:#a7a7a3;
 }
 @media(max-width:760px){
- .linger .brand-note{display:block;padding:clamp(34px,9vw,56px) 0}
- .linger .brand-note h3{font-size:24px;margin:0 0 12px}
- .linger .brand-note p{font-size:14px;line-height:1.28;max-width:440px}
+ :is(.linger,.glossier) .brand-note{display:block;padding:clamp(34px,9vw,56px) 0}
+ :is(.linger,.glossier) .brand-note h3{font-size:24px;margin:0 0 12px}
+ :is(.linger,.glossier) .brand-note p{font-size:14px;line-height:1.28;max-width:440px}
  .linger .brand-credit{margin-top:16px;max-width:32em}
 }
 /* Keep the whole gift in view on wide laptop screens. */

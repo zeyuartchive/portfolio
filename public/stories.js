@@ -44,23 +44,24 @@ const stories = {
  },
  glossier: {
   title:'Glossier Brand Refresh Campaign', folder:'glossier',
-  type:'Branding · Art Direction · 2026',
+  type:'Branding · Art Direction · Packaging · 2026',
   copy:[
    'Revisiting the digital intimacy of 2016, this independent brand refresh explores how Glossier can reconnect with its original community through nostalgia, friendship, and everyday beauty rituals.',
    'A subtle evolution of the iconic G monogram, a refreshed color palette, and a campaign centered around recreating photographs ten years apart bring Glossier’s early identity into 2026.'
   ].join('</p><p>'),
-  // Original file number, desktop height, mobile height, alt text and optional desktop width.
+  // ID, desktop height, mobile height, description and optional widths.
   sequence:[
-   ['01',1080,1200,'Red Glossier wordmark, a silver compact camera with a heart sticker and a tube of lip gloss on pink fabric.'],
-   ['03',1080,540,'Four Glossier posters on a sunlit wall pair flash portraits with the lines “2026 is a Gloss-ier 2016” and “You look good. Always.”'],
-   ['04',800,1340,'“Flash on. Gloss on.” A close-up of clear gloss being applied and a tube of gloss on pink bubble wrap.'],
-   ['05',1016,1570,'A pink pouch, gloss and compact camera accompany the new red G. Its diagonal cut remains, with a lower corner that curves like a drop of gloss.'],
+   ['01',1080,1640,'2026 is a Gloss-ier 2016. Soft Flash and Afterimage on a rumpled white duvet with wired earphones and an opened carton.'],
+   ['03',1024,2150,'Two wall ads. A pink “2026 is a Gloss-ier 2016.” mural on a brick walk-up, then a red “You look good. Always.” panel beside a mirror selfie.',2355,1122],
+   ['04',800,1340,'Gloss on the lips, the line “Flash on. Gloss on.” and Afterimage against pink bubble wrap.'],
+   ['05',1016,1570,'Soft Flash on a pink bubble pouch alongside the refreshed G and Glossier wordmark.'],
    ['06',813,585,'The original and rounded G monograms side by side, aligned to show the softer lower curve.'],
-   ['07',1230,1210,'Glossier’s #BringBack2016 Instagram grid and a “Flash on. Gloss on.” Story shown against a palm-lined sunset.'],
-   ['08',768,1452,'A pink postcard on the bubble pouch invites a friend to retake a mirror selfie and share half a sticker sheet.'],
+   ['duo'],
+   ['cartons',1776,2840,'Soft Flash and Afterimage share a carton dieline. The inside-facing panels read “You look good.” and “Always.”',2816,1560],
+   ['sleeve',1776,2624,'The two-window sleeve, folded paper insert and two die-cut date seals, with cut, crease and glue areas.',2816,1560],
+   ['07',1230,1864,'Instagram grid, The Retake Duo launch Story and two friends recreating a mirror selfie ten years later.'],
    ['09',1400,1779,'Photo and illustration of Glossier stickers on an orange phone, pink bottle and earbud case, paired with the “One for you. One for me.” sticker sheets.',3360],
-   ['10',1380,1235,'“Same mirror, ten years later.” Two friends recreate their 2016 mirror selfie in 2026 for #BringBack2016.'],
-   ['11',1254,819,'A Glossier billboard at dusk reads “You look good. Always.” Independent Glossier concept, 2026. AI-generated imagery and mockups.']
+   ['10',1380,1235,'“Same mirror, ten years later.” Two friends recreate their 2016 mirror selfie in 2026 for #BringBack2016.']
   ]
  },
  'surface-protocols': {
@@ -187,6 +188,14 @@ function storyMedia(story,[file,alt,width=1200,height=1600]){
  return `<div class="story-image"><img ${size} loading="lazy" decoding="async" alt="${alt}" src="${src}"></div>`
 }
 // Align the same 15 × 19 unit construction to the two independently drawn panels.
+function glossierDuo(){
+ return `<div class="brand-note"><h3>The Retake Duo</h3><p>One gloss for you, one for the friend in your 2016 photo. Two date seals hold the pink sleeve in place. Peel them off, slide out the cartons and write a name on each one.</p></div>
+  <div class="duo-detail">
+   <img width="1536" height="1024" src="work/glossier/duo.webp" loading="lazy" decoding="async" alt="The Retake Duo photographed from the front and back, alongside the two limited-edition lip glosses.">
+   <img width="2112" height="1536" src="work/glossier/design.webp" loading="lazy" decoding="async" alt="Front and back artwork for the two cartons, wraparound sleeve, date seals and lip gloss tubes.">
+  </div>`
+}
+
 function glossierGuide(picture){
  const colors=[['Pouch','#F1A6B7'],['Cherry','#D42B47'],['Butter','#F9D996'],['Milk','#FFF6F3'],['Ink','#301C24']]
  const grid=Array.from({length:18},(_,i)=>`M${i+1} 0v23`).join('')+
@@ -387,13 +396,14 @@ function bindLingerFeed(root){
 }
 
 function brandPages(story){
- const panels=story.sequence.map(([id,desktopHeight,mobileHeight,alt,desktopWidth=1920],i)=>{
+ const panels=story.sequence.map(([id,desktopHeight,mobileHeight,alt,desktopWidth=1920,mobileWidth=960],i)=>{
+  if(story===stories.glossier && id==='duo')return glossierDuo()
   if(id==='lift')return lingerLift()
   const pair=story.artwork?.[id]
   const file=id+'.webp'
   const load=i===0?'fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"'
   const picture=pair?lingerPair(...pair):`<picture>
-   <source media="(max-width:760px)" width="${id==='harvests'?1080:960}" height="${mobileHeight}" srcset="work/${story.folder}/mobile/${file}">
+   <source media="(max-width:760px)" width="${id==='harvests'?1080:mobileWidth}" height="${mobileHeight}" srcset="work/${story.folder}/mobile/${file}">
    <img width="${desktopWidth}" height="${desktopHeight}" ${load} alt="${alt}" src="work/${story.folder}/desktop/${file}">
   </picture>`
   if(story===stories.glossier && id==='06')return glossierGuide(picture)
