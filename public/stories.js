@@ -1,0 +1,478 @@
+// This edition is loaded only by fragments.html. A previous fragment can
+// point to a larger project without breaking links to the original artwork.
+const stories = {
+ linger: {
+  title:'Linger', folder:'linger', type:'Branding · Art Direction · 2026',
+  copy:'Linger is a seasonal fruit gift for the moment after dinner when no one is quite ready to leave. For this independent project, I turned the net around a piece of fruit into lace for the table.',
+  notes:{
+   '06':['Brand Identity','The fruit net leaves a faint diamond pattern on the skin of a peach. I used that grid to draw each fruit, curving the lines around its contours and tightening them in the shadows.'],
+   'box':['Packaging','Each box holds a scalloped paper doily. Slipped beneath a serving dish, it brings the illustration from the lid to the table.'],
+   '08':['Art Direction','A pair of cherries looped over an ear sets the tone for the portraits. A lace glove stands in for the net, and the pale blue of the box becomes the sky.']
+  },
+  artwork:{
+   '06':['peach',[
+    ['peach','A fine net has pressed shallow diamond-shaped grooves into the fuzzy skin of a white peach.',1086,1448],
+    ['wordmark','The Linger wordmark pressed into shell pink paper.',1536,1024]
+   ]],
+   '08':['portrait',[
+    ['glove','A hand lowers two cherries into a lace glove.',1536,1024],
+    ['earring','A pair of cherries worn as an earring against a blue sky.',1122,1402]
+   ]],
+   '10':['carried',[
+    ['carrier','A blue Linger bag carried against a silver coat.',1086,1448],
+    ['lap','The White Peach gift box held against a navy dress.',1086,1448]
+   ]]
+  },
+  sequence:[
+   ["01", 1080, 1200, "Sweet Cherry gift box, a scalloped table paper and a White Peach invitation in afternoon light."],
+   ["02", 1120, 670, "A pair of cherries caught in a white net, beside the drawing woven from the same pattern."],
+   ["06"],
+   ["editions", 1280, 680, "I. Sweet Cherry, Morello on Glace. II. White Peach, Iris on Shell. III. Comice Pear, Yew on Pollen."],
+   ["07", 1080, 1200, "The three seasonal editions in Comice Pear, Sweet Cherry and White Peach."],
+   ["box", 1280, 640, "The Sweet Cherry box in pale blue and burgundy beside two cherries and a silver fork."],
+   ["pear", 1280, 1544, "Comice Pear, the autumn edition. A pear tied with a silver ribbon and its pale yellow-green box in sunlight."],
+   ["04", 1360, 1130, "A pierced gatefold invitation and three scalloped table papers, one for each edition."],
+   ["lift"],
+   ["05", 809, 1404, "The printed paper moves from the box to a place beneath the cherry dish."],
+   ["08"],
+   ["10"],
+   ["harvests", 2100, 1350, "Nine posts for Sweet Cherry, White Peach and Comice Pear. Each row shows the fruit, its drawing and its gift box.", 1680],
+   ["11", 1160, 801, "Pleated panels behind the Linger shop window."],
+   ["12", 1080, 931, "An embroidered Linger signature and a knotted cherry stem on blue linen."]
+  ],
+  credit:'Independent project by Zeyu Yin, 2026. AI-assisted design with AI-generated imagery and mockups.'
+ },
+ glossier: {
+  title:'Glossier Brand Refresh Campaign', folder:'glossier',
+  type:'Branding · Art Direction · 2026',
+  copy:[
+   'Revisiting the digital intimacy of 2016, this independent brand refresh explores how Glossier can reconnect with its original community through nostalgia, friendship, and everyday beauty rituals.',
+   'A subtle evolution of the iconic G monogram, a refreshed color palette, and a campaign centered around recreating photographs ten years apart bring Glossier’s early identity into 2026.'
+  ].join('</p><p>'),
+  // Original file number, desktop height, mobile height, alt text and optional desktop width.
+  sequence:[
+   ['01',1080,1200,'Red Glossier wordmark, a silver compact camera with a heart sticker and a tube of lip gloss on pink fabric.'],
+   ['03',1080,540,'Four Glossier posters on a sunlit wall pair flash portraits with the lines “2026 is a Gloss-ier 2016” and “You look good. Always.”'],
+   ['04',800,1340,'“Flash on. Gloss on.” A close-up of clear gloss being applied and a tube of gloss on pink bubble wrap.'],
+   ['05',1016,1570,'A pink pouch, gloss and compact camera accompany the new red G. Its diagonal cut remains, with a lower corner that curves like a drop of gloss.'],
+   ['06',813,585,'The original and rounded G monograms side by side, aligned to show the softer lower curve.'],
+   ['07',1230,1210,'Glossier’s #BringBack2016 Instagram grid and a “Flash on. Gloss on.” Story shown against a palm-lined sunset.'],
+   ['08',768,1452,'A pink postcard on the bubble pouch invites a friend to retake a mirror selfie and share half a sticker sheet.'],
+   ['09',1400,1779,'Photo and illustration of Glossier stickers on an orange phone, pink bottle and earbud case, paired with the “One for you. One for me.” sticker sheets.',3360],
+   ['10',1380,1235,'“Same mirror, ten years later.” Two friends recreate their 2016 mirror selfie in 2026 for #BringBack2016.'],
+   ['11',1254,819,'A Glossier billboard at dusk reads “You look good. Always.” Independent Glossier concept, 2026. AI-generated imagery and mockups.']
+  ]
+ },
+ 'surface-protocols': {
+  title:'Surface Protocols', type:'Photography · Art direction · 2025', folder:'surface',
+  copy:'When I photograph my friend Yingxuan, I recognize my own gestures in the way she holds her hands or looks back over her shoulder. We’ve spent enough time together that I’ve lost track of who borrowed what from whom.',
+  sequence:[
+   ['lead', ['cherries','Two red cherries clipped into Yingxuan’s hair above a laptop',2000,1500]],
+   ['offset', ['city','Yingxuan stretches her arms out against a city skyline',1500,1125], ['silhouette','Profile in a dark cap between two buildings',1500,1125]],
+   ['reverse', ['hands','A black scarf loops around both wrists',1500,1125], ['machine','Yingxuan in a black cap at a machine',1500,1125]],
+   ['small', ['print','A hand holds a print of the wrist photograph up to the light',1500,978]],
+   ['lead', ['chair','Yingxuan looks back from a yellow chair at night',2000,1435]]
+  ]
+ },
+ 'multiple-formats': {
+  title:'Multiple Formats', type:'Typography · Poster series · 2025', folder:'formats',
+  from:['letter','creative','kelli','ruby'],
+  copy:'How many ways can you announce the same lecture? For the Multiple Formats Art Book Symposium and related events at Boston University, I tried three arrangements of the same information for each speaker. Letters spill down a page, circle a speaker’s name or scatter into a field of small type.',
+  sequence:[
+   ['lead', ['wall','A wall of Multiple Formats lecture and workshop posters',1200,900]],
+   'Kelli Anderson · Paper Workshop',
+   ['trio', ['kelli-1','Multicolored lettering on black'], ['kelli-2','Blue type over concentric black and white rings'], ['kelli-3','Paper Workshop in blue and orange over photographs']],
+   'Ruby Justice Thélot · Keynote Lecture',
+   ['trio', ['ruby-1','Large black shapes on textured paper'], ['ruby-2','Small lines of type scattered over a green field'], ['ruby-3','A typographic composition in black on white']],
+   'Creative Coding, Risograph & Letter Carving · Workshops',
+   ['trio', ['coding','Experimental lettering for Halin Lee’s Creative Coding Workshop'], ['riso','Oversized Riso lettering in overlapping blue and cream blocks'], ['carving','Letter Carving Workshop in angular multicolored type']]
+  ]
+ },
+ resistance: {
+  title:'Resistance', type:'Campaign · Screen printing · 2026', folder:'resistance', from:['resistance'],
+  copy:'“Trade in 3 identities. Get one CLEAR brand.” Four posters borrow the urgency of a clearance sale to sell the idea of a single, consistent self. When I screen printed the first poster, I added a red handprint. Each of the six prints carries a trace of the person making the offer.',
+  sequence:[
+   ['lead', ['edition','Screen prints of the Stability poster laid on the floor',1200,807]],
+   'Four offers · Digital posters',
+   ['four', ['stability','Buy one get one free. Stability.',1200,1800], ['trade','Trade in 3 identities. Get one CLEAR brand.',1200,1800], ['clearance','Clearance. Buy one self, delete the rest.',1200,1800], ['hurry','Offer ends when you start thinking too much.',1200,1800]],
+   ['small', ['sell.jpg','The four ads shown side by side on a concrete wall',1250,1250]],
+   'Stability · Screen print, 18 × 24 in · Edition of 6',
+   ['pair', ['hand','Red handprint across the blue ink',1200,900], ['detail','Close-up of printed lettering and the texture of the ink',1200,902]]
+  ]
+ },
+ 'lost-and-not-found': {
+  title:'Lost & (NOT Found)', type:'Editorial · Exhibition · 2025', folder:'lost',
+  copy:'A fork, a watch, a coffee cup. I made a pocket book of the objects that pass between two people in the film Late Autumn (2010). Each entry pairs a drawing with something the characters left unsaid. The accompanying lost notice has no name or return address.',
+  sequence:[
+   ['lead', ['exhibit','Yellow booklet and lost notice on display together',1650,1650]],
+   'Lost & (NOT Found) · Selected spreads',
+   ['pair', ['text3','Entry 01, a numbered page of dialogue',1512,1153], ['bus','Entry 03, a bus in the fog',1650,1248]],
+   ['lead', ['fork','Entry 09, two figures separated by the gutter of the book',1650,1252]],
+   ['pair', ['carousel','Entry 11, Merry-Go-Round',1650,1252], ['shoes','Entry 16, Dubbing',1650,1252], ['watch','Entry 18, Watch it, Watch out.',1650,1251], ['cup','Entry 20, Hello, Hello again.',1650,1249]],
+   'Exhibition view · Booklet and poster',
+   ['pair', ['installation','Booklets and posters displayed on the gallery wall',1650,2157], ['notice','The illustrated lost notice pinned to the wall',1650,2157]]
+  ]
+ },
+ 'objects-that-laugh': {
+  title:'Objects That Laugh', type:'Artist monograph · 5.5 × 8.5 in · 2025', folder:'laugh',
+  copy:'I edited and designed this monograph on Erika Verzutti’s sculptures. Four silhouettes switch colors at the turn of a page. In the plates, a bronze column meets its double in papier-mâché, polystyrene and crayon.',
+  sequence:[
+   ['monograph', ['cover','Objects That Laugh, with a row of painted sculptures beneath the title',1388,1850],
+    ['title','Four white silhouettes on a brown field opposite the title page',1080,792],
+    ['contents','The silhouettes reappear in brown beside the table of contents',1080,792]],
+   'Scholarly Essays · pp. 20–21',
+   ['reading', ['essay','Two columns of text wrap around photographs of bronze bananas and a ring-shaped sculpture',1080,792]],
+   'Awkward Beauties · pp. 30–31, 42–43',
+   ['pair', ['columns','Two slender columns of stacked forms, one bronze and one gray',1080,792], ['installation','Eight painted sculptures arranged in a room with blue and white tiles',1080,792]],
+   'Material Jokes · pp. 54–55',
+   ['reading', ['tarsila','A close-up and a full view of Tarsila opposite its catalog entry',1080,792]]
+  ]
+ },
+ 'becoming-50-times': {
+  title:'Becoming, 50 Times', type:'Poster series · 18 × 24 in · 2024', folder:'becoming',
+  from:['becoming-50-times'],
+  clip:{src:'work/becoming/posters.mp4',poster:'work/becoming/posters.jpg',width:470,height:680},
+  copy:'I took apart a Japanese poster from the 1980s and put it back together fifty times. At first I kept the words intact and moved them around the figure. After a critique, I let the letters bend and overlap until I could barely read them.',
+  sequence:[
+   ['poster-reel', [204,'Blue figure carrying a curved headline on one shoulder'], ['posters.mp4','Fifteen variations in twelve seconds, from legible type to abstract shapes',470,680], [269,'A curling line of type over pink and blue forms']],
+   ['source-poster', [178,'Original Tokyo Copywriters Club advertisement',500,724]],
+   'Selected iterations · Moving the type',
+   ['typeset', [173,'Four characters spaced into the corners'], [175,'Pink lettering set vertically on blue'], [177,'Mint characters stepping across a black ground'], [155,'An enlarged pink headline with a small mint character'], [189,'Translucent lettering spanning a blue field'],
+    [153,'Rows of shrinking figures beside a vertical headline'], [210,'A curved cluster of letters on mint green'], [206,'Pink and mint characters crossing one another'], [163,'Letters splitting into layers of color'], [161,'A small line of pink type surrounded by blue']],
+   'Repeating the figure',
+   ['four', [187,'Small figure beneath a diagonal block of text'], [159,'Black silhouette cropped at the right edge'], [185,'Mirrored figures sharing a torso'], [222,'Black figure offset against a white silhouette'],
+    [220,'A single figure outlined in black on pink'], [214,'Three outlines entering from the edges'], [218,'Two pink figures facing opposite directions'], [204,'Blue figure with type across one shoulder'],
+    [216,'Overlapping blue and burgundy figures'], [224,'Profiles traced in mint on cobalt'], [228,'Silhouettes in reversed colors'], [202,'Blurred pink silhouette behind a sharp black headline'],
+    [208,'A figure repeated at the top and bottom edges'], [226,'Black figure over a grid of repeated headlines'], [157,'A grid of fading silhouettes'], [212,'Rows of figures receding behind text']],
+   'Cutting, layering, bending',
+   ['four', [246,'Vertical strips of type on black'], [248,'Pink text strips over a blurred contour'], [256,'A tilted block of pink type'], [254,'Horizontal strips of blue and pink type'],
+    [244,'Floating bands of type at different angles'], [242,'A banner bending across the face'], [250,'Mint figure on blue above overlapping strips'], [238,'Thin blue contour against a pink field'],
+    [258,'Pink and blue figures dissolving at the edges'], [236,'Scattered type following the figure’s outline'], [240,'Blue characters arranged in a triangle'], [252,'Rings of blue and mint characters']],
+   '“Legibility has left the group chat.”',
+   ['trio', [269,'The last few readable characters curve across pink'], [265,'A silhouette interrupted by giant pink letterforms'], [267,'Pink and mint glyphs intertwining on tan']]
+  ]
+ },
+ kira: {
+  title:'KIRA', type:'Typography · Motion · 2024', folder:'kira',
+  clip:{src:'work/kira/preview.mp4',poster:'work/kira/still.jpg',width:704,height:396},
+  copy:'A sheet of paper passes from hand to hand until Kira Chen signs her name. For the poster, I took that name apart, layering letterforms that resist reading over photographs of Kira playing bass.',
+  sequence:[
+   ['film', ['biography.mp4','Kira puts on headphones and types. A sheet of paper reaches her and she signs her name.',1920,1080]],
+   'Her(Your) Biography · Poster, 24 × 36 in',
+   ['portrait-pair', ['biography','The complete biography poster for Kira Chen',1649,2300], ['ink','Photographs, graphic marks and Kira’s name on the printed poster',1650,1238]],
+   ['pair', ['strings','Kira’s hand plucking the strings of a bass',1650,930], ['bass','Kira with her bass beside a laptop',1650,943]],
+   'Kira Chen · Letterform studies',
+   ['lead', ['name','Kira Chen spelled out in geometric letterforms',1814,1065]],
+   ['small', ['glyphs','Four rows of experimental white glyphs on red',1251,1424]]
+  ]
+ }
+}
+const readingOrder=['linger','glossier','almost-scarf','surface-protocols','multiple-formats','before','resistance','gardner','lost-and-not-found','water','objects-that-laugh','becoming-50-times','kira','ai-u','moment','error','portrait']
+
+function storyMedia(story,[file,alt,width=1200,height=1600]){
+ if(typeof file==='number'){
+  const smallPrint=[153,155,157,159,161,163,206,208,210,212,228].includes(file)
+  if(file!==178){
+   width=smallPrint?320:582
+   height=smallPrint?462:842
+  }
+  file=String(file)
+ }
+ const folder='work/'+story.folder+'/'
+ const size='width="'+width+'" height="'+height+'"'
+ if(file.endsWith('.mp4')){
+  return `<video ${size} controls muted loop playsinline preload="metadata" aria-label="${alt}" poster="${story.clip.poster}" src="${folder+file}"></video>`
+ }
+ const src=file.includes('.')?file:folder+file+'.webp'
+ return `<div class="story-image"><img ${size} loading="lazy" decoding="async" alt="${alt}" src="${src}"></div>`
+}
+// Align the same 15 × 19 unit construction to the two independently drawn panels.
+function glossierGuide(picture){
+ const colors=[['Pouch','#F1A6B7'],['Cherry','#D42B47'],['Butter','#F9D996'],['Milk','#FFF6F3'],['Ink','#301C24']]
+ const grid=Array.from({length:18},(_,i)=>`M${i+1} 0v23`).join('')+
+            Array.from({length:22},(_,i)=>`M0 ${i+1}h19`).join('')
+ const handles=[[1466,114,61,0],[1387,354,0,34],[1538,413,46,0],[1507,558,33,0]]
+ const nodes=[[1265,321],[1584,153],[1583,164],[1596,234],[1610,239],[1498,289],
+              [1493,301],[1494,382],[1615,423],[1483,474],[1550,484],[1409,484],...handles]
+ return `<div class="g-guide">
+   <div class="g-drawing">
+    ${picture}
+    <svg viewBox="0 0 1920 813" class="g-wide" aria-hidden="true">
+     <g id="g-construction">
+      <g transform="translate(1218 67.26) scale(23.36842)" fill="none">
+       <path d="${grid}" class="g-grid" stroke="#f1bdc5" stroke-width=".052"/>
+       <rect width="19" height="23" stroke="currentColor" stroke-width=".062" stroke-dasharray=".21 .2"/>
+      </g>
+      <g stroke="currentColor" stroke-width="1.6">
+       ${handles.map(([x,y,dx,dy])=>`<path d="M${x-dx} ${y-dy}L${x+dx} ${y+dy}"/>
+        <circle cx="${x-dx}" cy="${y-dy}" r="2.3"/><circle cx="${x+dx}" cy="${y+dy}" r="2.3"/>`).join('')}
+       ${nodes.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.4" fill="#fff6f3"/>`).join('')}
+      </g>
+     </g>
+     <path d="M1218 48h444M1218 40v16M1265 40v16M1615 40v16M1662 40v16M1194 114v444M1186 114h16M1186 558h16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+     <g text-anchor="middle" font-size="24" letter-spacing="0">
+      <text x="1241" y="34">2u</text><text x="1440" y="34">15u</text><text x="1639" y="34">2u</text>
+      <text transform="translate(1180 336) rotate(-90)">19u</text>
+     </g>
+    </svg>
+    <svg viewBox="0 0 960 585" class="g-small" aria-hidden="true">
+     <use href="#g-construction" transform="translate(720 238.5) scale(.6644) translate(-1440 -336)"/>
+    </svg>
+   </div>
+   <dl class="g-specs">
+    <div><dt>Monogram</dt><dd>15 × 19 units</dd></div>
+    <div><dt>Clear space</dt><dd>2 units per side</dd></div>
+    <div><dt>Minimum width</dt><dd>24 px / 6 mm</dd></div>
+   </dl>
+   <div class="g-palette" role="group" aria-label="Campaign colors">
+    ${colors.map(([name,hex])=>`<div style="background:${hex}"><span>${name}</span><span>${hex}</span></div>`).join('')}
+   </div>
+  </div>`
+}
+
+// A single unboxing scene mirrors the three stages of the Linger shop.
+function lingerLift(){
+ return `<div class="linger-lift">
+   <picture>
+    <source media="(max-width:760px)" width="760" height="860" srcset="work/linger/mobile/unboxing.webp">
+    <img width="1400" height="820" loading="lazy" decoding="async" src="work/linger/desktop/unboxing.webp" alt="The Sweet Cherry lid lifts to reveal a paper doily. The box slips away as a silver plate settles onto the lace.">
+   </picture>
+   <button type="button" class="lift-toggle" aria-label="Play unboxing" hidden>
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+     <circle cx="16" cy="16" r="15" stroke="currentColor" fill="none"/>
+     <path class="lift-play" d="M13 10.5L22 16L13 21.5Z" fill="currentColor"/>
+     <path class="lift-stop" d="M13 10.5V21.5M19 10.5V21.5" stroke="currentColor" stroke-width="2"/>
+    </svg>
+   </button>
+  </div>`
+}
+function bindLingerLift(root){
+ const scene=root.querySelector('.linger-lift')
+ const source=scene.querySelector('source'), img=scene.querySelector('img')
+ const toggle=scene.querySelector('.lift-toggle')
+ let visible=false,enabled=!document.body.classList.contains('paused'),playing=false
+ function update(){
+  const play=visible && enabled && !document.hidden
+  if(play!==playing){
+   const ext=play?'gif':'webp'
+   source.srcset='work/linger/mobile/unboxing.'+ext
+   img.src='work/linger/desktop/unboxing.'+ext
+   playing=play
+  }
+  toggle.hidden=false
+  toggle.dataset.playing=String(enabled)
+  toggle.setAttribute('aria-label',enabled?'Stop unboxing':'Play unboxing')
+ }
+ const observer=new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting
+  update()
+ },{root,rootMargin:'-62px 0px -62px 0px'})
+ function preferences(){
+  enabled=!document.body.classList.contains('paused')
+  update()
+ }
+ toggle.onclick=()=>{enabled=!enabled;update()}
+ observer.observe(scene)
+ document.addEventListener('visibilitychange',update)
+ document.addEventListener('motion',preferences)
+ return ()=>{
+  observer.disconnect()
+  document.removeEventListener('visibilitychange',update)
+  document.removeEventListener('motion',preferences)
+ }
+}
+
+// Separate photographs let the page itself show through the gutters.
+function lingerPair(style,images){
+ return `<div class="linger-pair linger-${style}">${images.map(([name,alt,w,h])=>
+  `<img width="${w}" height="${h}" src="work/linger/art/${name}.webp" alt="${alt}" loading="lazy" decoding="async">`
+ ).join('')}</div>`
+}
+// Each tile in the contact sheet opens the corresponding 4:5 master in place.
+const lingerPosts=[
+ 'Sweet Cherry in its net, early summer.',
+ 'Two cherries share a stem. The Sweet Cherry line drawing.',
+ 'The Sweet Cherry box and a detail of its scalloped paper.',
+ 'White Peach in its net, late summer.',
+ 'A blush behind the net. The White Peach line drawing.',
+ 'The White Peach box held against navy fabric.',
+ 'Comice Pear in its net, autumn.',
+ 'A curve held in place. The Comice Pear line drawing.',
+ 'The Comice Pear gift box in autumn light.'
+]
+function lingerFeed(picture){
+ return `<div class="linger-feed" role="group" aria-label="Seasonal social posts">
+  <div class="post-frame">
+   ${picture}
+   <div class="post-tiles">${lingerPosts.map((alt,i)=>
+     `<button type="button" data-index="${i}" aria-label="Enlarge post ${i+1}. ${alt}"></button>`).join('')}
+   </div>
+   <button class="post-detail" type="button" aria-label="Return to the nine posts" hidden></button>
+  </div>
+  <div class="post-controls" hidden>
+   <button type="button" aria-label="Previous post">←</button>
+   <button type="button" aria-label="Show all posts">All posts</button>
+   <button type="button" aria-label="Next post">→</button>
+  </div>
+ </div>`
+}
+function bindLingerFeed(root){
+ const feed=root.querySelector('.linger-feed'), frame=feed.querySelector('.post-frame')
+ const grid=frame.querySelector('.post-tiles'), detail=frame.querySelector('.post-detail')
+ const controls=feed.querySelector('.post-controls'), [back,all,forward]=controls.children
+ const photo=frame.querySelector('picture'), image=photo.querySelector('img')
+ let active=-1, ticket=0, touch, previousY, centeredY, originalWidth
+ function show(i){
+  const opening=active<0, stamp=++ticket
+  active=(i+lingerPosts.length)%lingerPosts.length
+  const master=new Image(1080,1350)
+  master.alt=lingerPosts[active]
+  master.src='work/linger/posts/'+(active+1)+'.webp'
+  // Use the matching tile while its high-resolution source loads.
+  photo.style.transformOrigin=(active%3)*50+'% '+Math.floor(active/3)*50+'%'
+  photo.style.transform='scale(3)'
+  image.alt=master.alt
+  grid.hidden=true
+  controls.hidden=detail.hidden=false
+  detail.replaceChildren()
+  detail.setAttribute('aria-label',master.alt+' Show all posts.')
+  master.decode().then(()=>{
+   if(stamp===ticket)detail.replaceChildren(master)
+  }).catch(()=>{})
+  if(opening){
+   previousY=root.scrollTop
+   originalWidth=root.clientWidth
+   detail.focus({preventScroll:true})
+   const r=frame.getBoundingClientRect()
+   if(r.top<68||r.bottom>root.clientHeight-112){
+    root.scrollBy({top:r.top+(r.height-root.clientHeight)/2+22,behavior:'instant'})
+   }
+   centeredY=root.scrollTop
+  }
+ }
+ const label=image.alt
+ function close(){
+  const clicked=grid.children[active]
+  active=-1
+  ticket++
+  image.alt=label
+  controls.hidden=detail.hidden=true
+  detail.replaceChildren()
+  photo.style.removeProperty('transform')
+  grid.hidden=false
+  if(originalWidth===root.clientWidth&&Math.abs(root.scrollTop-centeredY)<2)root.scrollTop=previousY
+  clicked?.focus({preventScroll:true})
+ }
+ grid.onclick=e=>{const t=e.target.closest('button');if(t)show(Number(t.dataset.index))}
+ back.onclick=()=>show(active-1)
+ forward.onclick=()=>show(active+1)
+ all.onclick=detail.onclick=close
+ feed.onkeydown=e=>{
+  if(active<0||!['Escape','ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  e.stopPropagation()
+  if(e.key==='Escape')close()
+  else show(active+(e.key==='ArrowLeft'?-1:1))
+ }
+ detail.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null}
+ detail.ontouchend=e=>{
+  if(!touch||e.touches.length)return
+  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY
+  touch=null
+  if(Math.abs(dx)>Math.max(42,Math.abs(dy)*1.4)){
+   if(e.cancelable)e.preventDefault()
+   show(active+(dx<0?1:-1))
+  }
+ }
+}
+
+function brandPages(story){
+ const panels=story.sequence.map(([id,desktopHeight,mobileHeight,alt,desktopWidth=1920],i)=>{
+  if(id==='lift')return lingerLift()
+  const pair=story.artwork?.[id]
+  const file=id+'.webp'
+  const load=i===0?'fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"'
+  const picture=pair?lingerPair(...pair):`<picture>
+   <source media="(max-width:760px)" width="${id==='harvests'?1080:960}" height="${mobileHeight}" srcset="work/${story.folder}/mobile/${file}">
+   <img width="${desktopWidth}" height="${desktopHeight}" ${load} alt="${alt}" src="work/${story.folder}/desktop/${file}">
+  </picture>`
+  if(story===stories.glossier && id==='06')return glossierGuide(picture)
+  if(id==='harvests')return lingerFeed(picture)
+  if(id==='pear')return picture.replace('<picture>','<picture class="linger-pear">')
+  const note=story.notes?.[id]
+  if(!note)return picture
+  return `<div class="brand-note"><h3>${note[0]}</h3><p>${note[1]}</p></div>`+picture
+ })
+ const credit=story.credit?`<p class="brand-credit">${story.credit}</p>`:''
+ return `<div class="story ${story.folder}">${panels.join('')}${credit}</div>`
+}
+function storyPages(story){
+ if(story===stories.glossier||story===stories.linger)return brandPages(story)
+ return '<div class="story">'+story.sequence.map(row=>{
+  if(typeof row==='string')return '<h3>'+row+'</h3>'
+  const [layout,...art]=row
+  const credit=layout==='source-poster'
+   ? '<figcaption>Reference<br>Tokyo Copywriters Club, 1980s<br><br>Illustration by Seitaro Kuroda<br>Design by Takashi Nomura</figcaption>':''
+  return '<figure class="'+layout+'">'+art.map(a=>storyMedia(story,a)).join('')+credit+'</figure>'
+ }).join('')+'</div>'
+}
+
+// The intro can wrap differently with each viewport or font size.
+const openingMedia='.film, .poster-reel, .monograph'
+const openingLayout=new ResizeObserver(()=>{
+ const opening=dialog.querySelector(openingMedia)
+ if(!opening)return
+ const height=dialog.clientHeight-dialog.querySelector('.bar').offsetHeight-
+  dialog.querySelector('.intro').offsetHeight-dialog.querySelector('.pager').offsetHeight
+ opening.style.setProperty('--opening-height',Math.max(dialog.clientHeight*.38,height-24)+'px')
+})
+
+// Move the overflow into view without cloning links or making keyboard users
+// tab through duplicates. Touch and wheel input always take priority.
+function rollEditions(strip){
+ let inView=false,frame=0,last=0,offset=0,direction=1,hold=0,hover=false
+ function fitTitles(){
+  for(const title of strip.querySelectorAll('a:is(:hover,:focus-visible) span')){
+   const bounds=strip.getBoundingClientRect()
+   const left=title.parentElement.getBoundingClientRect().left
+   const rightLimit=bounds.right-title.getBoundingClientRect().width
+   const target=Math.max(bounds.left,Math.min(left,rightLimit))
+   title.style.setProperty('--title-left',(target-left)+'px')
+  }
+ }
+ strip.addEventListener('pointerover',fitTitles)
+ strip.addEventListener('focusin',fitTitles)
+ strip.addEventListener('scroll',fitTitles)
+ window.addEventListener('resize',fitTitles)
+ document.fonts.ready.then(fitTitles)
+ function tick(now){
+  frame=requestAnimationFrame(tick)
+  const dt=Math.min(60,now-last)
+  last=now
+  if(hover||now<hold||strip.matches(':focus-within')){offset=strip.scrollLeft;return}
+  const end=strip.scrollWidth-strip.clientWidth
+  if(end<=0)return
+  offset+=direction*dt*Math.max(.032,strip.clientWidth/21000)
+  if(offset>=end||offset<=0){
+   direction=offset>=end?-1:1
+   offset=Math.max(0,Math.min(offset,end))
+   hold=now+950
+  }
+  strip.scrollLeft=offset
+ }
+ function sync(){
+  cancelAnimationFrame(frame)
+  if(!inView||document.hidden||dialog.open||document.body.classList.contains('paused'))return
+  last=performance.now();offset=strip.scrollLeft
+  hold=last+1100
+  frame=requestAnimationFrame(tick)
+ }
+ function rest(){hold=performance.now()+2300}
+ strip.addEventListener('pointerenter',e=>{hover=e.pointerType==='mouse'})
+ strip.addEventListener('pointerleave',()=>{hover=false;rest()})
+ for(const name of ['touchstart','touchmove','touchend','wheel'])strip.addEventListener(name,rest,{passive:true})
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()}).observe(strip)
+ new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']})
+ document.addEventListener('motion',sync)
+ document.addEventListener('visibilitychange',sync)
+}

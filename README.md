@@ -1,37 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Zeyu Yin — Portfolio
 
-## Getting Started
+[Portfolio](https://zeyuartchive.com/) · [Linger](https://zeyuartchive.com/#p/linger)
 
-First, run the development server:
+The live site is plain HTML, CSS and JavaScript. Vercel serves `public/` using the settings and redirects in `vercel.json`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Local preview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory public` and open [the local portfolio](http://127.0.0.1:8000/). The project links use hash routes, so they work locally. Vercel handles the redirects from older URLs.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project files
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `public/stories.js` defines the Linger case study and its sequence.
+- `public/stories.css` controls the layout. `public/reader.js` handles the project viewer.
+- `public/categories.js` assigns work filters.
+- `public/work/linger/` contains the responsive images, unboxing animations and social grid.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# portfolio
+The earlier Next.js portfolio is preserved in [legacy/nextjs](legacy/nextjs/). Its dependencies and build scripts belong to that version only.

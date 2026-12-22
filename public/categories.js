@@ -1,0 +1,28 @@
+// The archive order lives in stories.js. Each work appears once in All and
+// can be found under either of its disciplines.
+const disciplines={
+ branding:'Branding',
+ 'art-direction':'Art Direction',
+ editorial:'Editorial',
+ posters:'Posters',
+ 'ui-ux':'UI/UX'
+}
+const workTags={
+ linger:['branding','art-direction'],
+ glossier:['branding','art-direction'],
+ 'almost-scarf':['editorial','art-direction'],
+ 'surface-protocols':['art-direction'],
+ 'multiple-formats':['posters'],
+ before:['editorial'],
+ resistance:['posters','art-direction'],
+ gardner:['ui-ux'],
+ 'lost-and-not-found':['editorial','posters'],
+ water:['posters'],
+ 'objects-that-laugh':['editorial'],
+ 'becoming-50-times':['posters'],
+ kira:['posters','art-direction'],
+ 'ai-u':['editorial'],
+ moment:['art-direction'],
+ error:['editorial'],
+ portrait:['art-direction']
+}

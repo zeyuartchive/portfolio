@@ -1,0 +1,38 @@
+/* Only replace the pointer once a mouse has supplied a real position. */
+#sun-cursor{display:none}
+@media (any-hover:hover) and (any-pointer:fine) and (forced-colors:none){
+  html.sun-active,html.sun-active *{cursor:none!important}
+  .sun-active #sun-cursor{
+    display:block;position:fixed;inset:0;overflow:hidden;pointer-events:none;
+    z-index:1000;user-select:none;--sun:var(--blue);--edge:#ffffffe6;
+    --paper:var(--sun);--type:#fff;
+  }
+  body[data-place=work] #sun-cursor{--sun:var(--m);--type:#101013}
+  body[data-place=fragments] #sun-cursor{--sun:var(--y);--type:#101013;--edge:#241633bb}
+  body[data-place=info] #sun-cursor{--sun:var(--c);--type:#101013;--edge:#11205bbb}
+  body dialog[open] #sun-cursor{--sun:white;--edge:#101013bf;--type:#101013}
+  body dialog.study[open] #sun-cursor{--sun:#101013;--edge:white;--type:white}
+  .sun-point{position:absolute;left:0;top:0;will-change:transform}
+  .sun-rays,.sun-rays svg{display:block;width:22px;height:22px}
+  .sun-rays{position:absolute;left:-11px;top:-11px}
+  .sun-rays svg{
+    fill:var(--sun);stroke:var(--edge);paint-order:stroke fill;stroke-width:7;
+    overflow:visible;transition:transform .32s cubic-bezier(.2,1.65,.4,1);
+  }
+  .sun-point.hot svg{transform:rotate(45deg) scale(1.3)}
+  .sun-point.down svg{transform:rotate(15deg) scale(.74);transition-duration:70ms;transition-timing-function:ease-out}
+  .sun-note{
+    position:absolute;left:18px;top:12px;white-space:nowrap;
+    padding:3px 6px 4px;background:var(--paper);color:var(--type);
+    font:19px/1 Selvedge,serif;letter-spacing:-.035em;
+    box-shadow:0 0 0 1px #10101322;
+  }
+  .sun-note:empty{display:none}
+  .sun-note.left{left:auto;right:18px}
+  .sun-note.up{top:auto;bottom:12px}
+  .sun-note span{font:500 13px/1 Inter,sans-serif;vertical-align:1px}
+  .paused .sun-rays,.paused .sun-rays svg{transform:none!important;transition:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .sun-rays,.sun-rays svg{transform:none!important;transition:none}
+}

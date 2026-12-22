@@ -1,0 +1,55 @@
+/* Keep the artwork and the compact caption on the same light table. */
+dialog.study:has(.folio) .bar{position:sticky;top:0;background:var(--surface);z-index:2}
+.folio{
+ --art-height:clamp(380px,73svh,1150px);
+ order:2;flex:none;width:min(100%,1800px);margin:auto;display:grid;
+ grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+ grid-template-rows:1fr auto auto;column-gap:6vw;align-content:center;
+ padding:2.6svh 4vw 3.6svh 1vw;align-items:center;
+}
+.folio-art{grid-area:1/1/4/2;display:grid;place-items:center;height:var(--art-height);min-width:0;touch-action:pan-y pinch-zoom}
+.folio-art a{display:flex;cursor:zoom-in;max-width:100%;max-height:100%;min-height:0;min-width:0}
+dialog .folio-art :is(img,video){width:auto;height:auto;max-width:100%;max-height:var(--art-height);object-fit:contain}
+.folio-name,.folio-spec,.folio-count{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.folio-name,.folio-spec{font:450 clamp(12px,.94vw,17px)/1.35 Inter,sans-serif;letter-spacing:-.025em}
+.folio-name{grid-area:1/2;align-self:start;margin-top:clamp(16px,5.5svh,85px)}
+.folio-name h2{font:inherit;letter-spacing:inherit;margin:0;background:var(--y);padding:.1em .28em}
+.folio-spec{grid-area:2/2;border-top:1px solid #16161655;padding-top:9px;align-self:end}
+.folio-spec span+span{white-space:nowrap}
+.folio-controls{grid-area:3/2;align-self:start;min-width:0;margin-top:clamp(20px,8svh,120px)}
+.folio-controls,.folio:not(:has(.folio-controls)) .folio-spec{margin-bottom:clamp(16px,5.5svh,85px)}
+.folio-thumbs{display:flex;align-items:center;gap:clamp(5px,.55vw,12px)}
+dialog.study .folio-thumbs button{min-width:0;flex:0 1 16%;display:grid;place-items:center;background:none;padding:0;position:relative;min-height:0}
+dialog.study .folio-thumbs img{width:100%;height:auto;max-height:clamp(44px,7.4svh,110px);object-fit:contain}
+.folio-thumbs button::after{content:'';position:absolute;inset:calc(100% + 5px) 0 auto;height:4px}
+.folio-thumbs button[aria-pressed=true]::after,.folio-thumbs button:is(:hover,:focus-visible)::after{background:var(--y)}
+.folio-count{margin-top:11px;gap:4px}
+.folio-count span{font:12px 'Courier New',monospace;margin-right:auto;letter-spacing:-.025em}
+dialog.study .folio-count button{font:400 21px/1 Inter,sans-serif;min-width:38px}
+@media(min-width:761px) and (max-width:1024px){
+ .folio{padding-inline:0 1vw;column-gap:4vw;grid-template-columns:1.34fr 1fr}
+}
+@media(max-width:760px), (orientation:portrait){
+ .folio{--art-height:clamp(200px,48svh,115vw);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;padding:6px 0 14px}
+ .folio-name{grid-area:1/1;margin:0 0 16px}
+ .folio-art{grid-area:2/1;margin-bottom:20px}
+ .folio-controls{grid-area:3/1;margin:0 0 12px}
+ .folio .folio-spec,.folio:not(:has(.folio-controls)) .folio-spec{grid-area:4/1;margin:0}
+ .folio-thumbs{gap:7px}
+ dialog.study .folio-thumbs button{flex-basis:14%;min-height:39px}
+ dialog.study .folio-thumbs img{max-height:47px}
+ .folio-count{margin-top:7px}
+}
+@media(min-width:761px) and (orientation:portrait){
+ .folio{--art-height:50svh;width:min(84vw,850px);padding:2svh 0}
+ .folio-name,.folio-spec{font-size:14px}
+ .folio-controls{margin-top:6px}
+ dialog.study .folio-thumbs img{max-height:6svh}
+}
+@media(max-width:370px){
+ .folio{--art-height:42svh}
+ .folio-thumbs{gap:4px}
+}
+@media(max-height:540px) and (min-width:761px){
+ .folio{--art-height:calc(100svh - 124px);padding-block:0}
+}

@@ -1,0 +1,78 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#info",
+      "permanent": false
+    },
+    {
+      "source": "/fragments",
+      "destination": "/#fragments",
+      "permanent": false
+    },
+    {
+      "source": "/work",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/ink/fragments.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/Zeyu_Yin_Resume.pdf",
+      "destination": "/Zeyu_Yin_Designer_Resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/work/self-portrait-series",
+      "destination": "/#p/portrait",
+      "permanent": false
+    },
+    {
+      "source": "/work/ai-and-u",
+      "destination": "/#p/ai-u",
+      "permanent": false
+    },
+    {
+      "source": "/work/isabella-stewart-gardner-museum-ar",
+      "destination": "/#p/gardner",
+      "permanent": false
+    },
+    {
+      "source": "/work/before-one-becomes-one",
+      "destination": "/#p/before",
+      "permanent": false
+    },
+    {
+      "source": "/work/the-moment-before",
+      "destination": "/#p/moment",
+      "permanent": false
+    },
+    {
+      "source": "/work/glossier-brand-refresh",
+      "destination": "/#p/glossier",
+      "permanent": false
+    },
+    {
+      "source": "/work/error-log-self",
+      "destination": "/#p/error",
+      "permanent": false
+    },
+    {
+      "source": "/work/water",
+      "destination": "/#p/water",
+      "permanent": false
+    },
+    {
+      "source": "/work/almost-scarf",
+      "destination": "/#p/almost-scarf",
+      "permanent": false
+    }
+  ]
+}

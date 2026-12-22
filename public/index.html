@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Zeyu Yin’s portfolio and archive of brand identity, editorial design and art direction. Based in Boston, MA.">
+<link rel="canonical" href="https://zeyuartchive.com/">
+<title>zeyuartchive — Zeyu Yin</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="inter.ttf" as="font" crossorigin>
+<link rel="stylesheet" href="ink.css?v=3">
+<style>
+@font-face{font-family:Selvedge;src:url(fold/bodoni-italic.ttf);font-display:swap}
+aside{color:color-mix(in srgb,var(--ink) 73%,var(--band))}
+aside.ready{pointer-events:auto;touch-action:pinch-zoom;cursor:grab;overflow:visible;background:transparent;transition:color .8s;-webkit-touch-callout:none}
+aside.ready.pulling{cursor:grabbing}
+.disciplines{display:flex;writing-mode:vertical-rl;align-items:center;justify-content:space-evenly;width:100%;height:100%;background:var(--band);transition:background-color .8s;font:395 min(calc(var(--side)*.45),3.2svh)/1 Inter;letter-spacing:-.026em}
+.disciplines span{white-space:nowrap}
+aside canvas{pointer-events:none;inset:0 auto auto 0;transform:none;width:400%;max-width:none;height:100%;background:none;aspect-ratio:auto}
+aside.ready .disciplines{clip-path:inset(50%);position:absolute}
+.home-details{display:contents}
+.home-details p{white-space:nowrap;font-variant-numeric:tabular-nums}
+.home-links{display:grid;justify-items:start;padding-top:3px;white-space:nowrap;position:relative;z-index:1}
+.home-links a:hover{background:var(--c);color:black}
+@media(min-width:1001px){
+ :root{--side:3.4vw}
+ aside{--rail-rate:1.65}
+}
+@media(min-width:1001px) and (max-width:1120px){
+ header{column-gap:1.5vw}
+}
+@media(max-width:1000px){
+ .home-details{display:block}
+ .home-links{padding-top:6px;line-height:24px}
+}
+@media(max-width:760px){
+ .home-details{text-align:right;font-size:13px}
+ .home-links{justify-items:end}
+}
+</style>
+<link rel="stylesheet" href="drift.css?v=8">
+<link rel="stylesheet" href="stories.css?v=17">
+<link rel="stylesheet" href="folios.css?v=4">
+<link rel="stylesheet" href="scarf.css?v=5">
+<link rel="stylesheet" href="before.css?v=3">
+<link rel="stylesheet" href="gardner.css?v=4">
+<link rel="stylesheet" href="sun-cursor.css?v=1">
+</head>
+<body>
+<div id="wash"></div>
+<nav aria-label="Sections">
+<a href="#home"><small>01</small><span>Home</span></a>
+<a href="#work"><small>02</small><span>Work</span></a>
+<a href="#fragments"><small>03</small><span>Fragments</span></a>
+<a href="#info"><small>04</small><span>Info</span></a>
+</nav>
+<aside aria-label="Disciplines"><div class="disciplines"><span>Graphic Design</span><span>Editorial</span><span>Art Direction</span><span>Image Making</span></div></aside>
+<main>
+<section id="home">
+<header>
+<h1><a href="#home" aria-label="zeyuartchive">zeyu<em>art</em>chive</a></h1>
+<p>Zeyu Yin is a graphic designer working across brand identity, editorial design and art direction.</p>
+<div class="home-details">
+<p>Boston, MA<br><time></time></p>
+<div class="home-links">
+<a href="mailto:zeyuartchive@gmail.com">Email ↗</a>
+<a href="Zeyu_Yin_Designer_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+</div>
+</div>
+</header>
+<div id="object"><canvas role="img" aria-label="A continuous iridescent ribbon printed with zeyuartchive"></canvas></div>
+<div class="action"><button id="motion">Pause motion</button><a href="#work">All work ↓</a></div>
+<div id="editions" aria-label="Projects"></div>
+</section>
+<section id="work">
+<div class="head"><h2>Work<sup aria-live="polite"></sup></h2><div class="switch" role="group" aria-label="Work view"><button aria-pressed="true">Index</button><button aria-pressed="false">Images</button></div></div>
+<div id="work-filters" role="group" aria-label="Filter work by category"></div>
+<div id="catalog"></div>
+</section>
+<section id="fragments">
+<div class="head"><h2>Fragments<sup></sup></h2><button id="floatMotion">Pause motion</button></div>
+<div class="field" id="drift"></div>
+</section>
+<section id="info">
+<div class="head"><h2>Info</h2><a href="#home">Back to top ↑</a></div>
+<div class="bio">
+<div>
+<h3>Zeyu Yin</h3>
+<p>I work with type, images and materials. Sometimes a page becomes a scarf, a poster becomes a mirror, or a phone becomes a guide to an unlabeled painting.</p>
+<p>Based in Boston, MA. Open to full-time opportunities and relocation.</p>
+</div>
+<img loading="lazy" src="1_0.jpg" alt="Zeyu Yin">
+</div>
+<div class="facts">
+<div>Education</div>
+<div>MFA in Graphic Design<br>Boston University, 2026<br><br>BFA in Graphic and Information Design<br>Northeastern University, 2023</div>
+<div><a href="Zeyu_Yin_Designer_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><br><a href="https://www.linkedin.com/in/zeyu-yin-9b8b73178/" target="_blank" rel="noopener">LinkedIn ↗</a><br><a href="https://www.instagram.com/ialmostlived_archive/" target="_blank" rel="noopener">Instagram ↗</a></div>
+</div>
+<footer><a href="mailto:zeyuartchive@gmail.com">zeyuartchive@gmail.com ↗</a></footer>
+</section>
+</main>
+<dialog aria-labelledby="title"></dialog>
+<div id="pointer" aria-hidden="true"></div>
+<script src="data.js?v=6"></script>
+<script src="collection.js?v=4"></script>
+<script src="stories.js?v=16"></script>
+<script src="folios.js?v=13"></script>
+<script src="categories.js?v=7"></script>
+<script src="cloth.js?v=3"></script>
+<script src="scarf.js?v=5"></script>
+<script src="leaf.js?v=1"></script>
+<script src="before.js?v=3"></script>
+<script src="gardner.js?v=2"></script>
+<script src="reader.js?v=25"></script>
+<script src="ribbon.js"></script>
+<script src="selvedge.js?v=4"></script>
+<script src="drift.js?v=5"></script>
+<script src="sun-cursor.js?v=2"></script>
+</body></html>
