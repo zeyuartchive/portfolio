@@ -177,6 +177,9 @@ dialog:has(.poster-reel) .intro{padding-block:3svh}
  text-wrap:pretty;
  max-width:38em;
 }
+.linger-closing > div{grid-column:2}
+.linger .linger-closing p:first-child{text-wrap:balance}
+.linger-closing p + p{margin-top:1.22em}
 .linger .brand-credit{
  margin:1.5em 0 0;
  font-size:clamp(12px,.94vw,18px);
@@ -188,6 +191,7 @@ dialog:has(.poster-reel) .intro{padding-block:3svh}
  :is(.linger,.glossier) .brand-note{display:block;padding:clamp(34px,9vw,56px) 0}
  :is(.linger,.glossier) .brand-note h3{font-size:24px;margin:0 0 12px}
  :is(.linger,.glossier) .brand-note p{font-size:14px;line-height:1.28;max-width:440px}
+ .linger-closing > div{width:min(82%,440px);margin-left:auto}
  .linger .brand-credit{margin-top:16px;max-width:32em}
 }
 /* Keep the whole gift in view on wide laptop screens. */
@@ -214,7 +218,10 @@ dialog:has(.story.linger) #title:focus{outline:none}
 }
 .linger-peach{display:grid;grid-template-columns:690fr 1230fr;aspect-ratio:1920/892}
 .linger-peach img{position:static;width:100%;height:100%;min-height:0;min-width:0}
-.linger-portrait,.linger-carried{--w:1920;aspect-ratio:var(--w)/var(--h)}
+.linger-paper,.linger-portrait,.linger-carried{--w:1920;aspect-ratio:var(--w)/var(--h)}
+.linger-paper{--h:1360;background:var(--night)}
+.linger-paper img:first-child{--x:134;--y:136;--iw:720;--ih:900}
+.linger-paper img:last-child{--x:1130;--y:494;--iw:563;--ih:704}
 .linger-portrait{--h:1195}
 .linger-portrait img:first-child{--x:112;--y:430;--iw:794;--ih:529}
 .linger-portrait img:last-child{--x:1010;--y:84;--iw:780;--ih:975}
@@ -224,6 +231,9 @@ dialog:has(.story.linger) #title:focus{outline:none}
 @media(max-width:760px){
  .linger-peach{grid-template-columns:1fr;grid-template-rows:522fr 630fr;aspect-ratio:960/1152}
  .linger-peach img:first-child{object-position:center 53%}
+ .linger-paper{--w:960;--h:1130}
+ .linger-paper img:first-child{--x:47;--y:86;--iw:535;--ih:669}
+ .linger-paper img:last-child{--x:499;--y:501;--iw:416;--ih:520}
  .linger-portrait{--w:960;--h:1760}
  .linger-portrait img:first-child{--x:62;--y:1122;--iw:804;--ih:536}
  .linger-portrait img:last-child{--x:140;--y:95;--iw:756;--ih:945}
@@ -244,14 +254,17 @@ dialog:not(.study) .linger-lift .lift-toggle:is(:hover,:focus-visible){
  .linger-lift:not(:hover) .lift-toggle[data-playing="true"]:not(:focus-visible){opacity:0}
 }
 
-/* The contact sheet and an individual post share the same 4:5 frame. */
-.linger-feed{
- width:clamp(min(37%,660px),calc(80svh - 158px),60%);
- margin:clamp(24px,2.35vw,60px) auto clamp(68px,7.5vw,132px);
- position:relative;
+/* Keep the shop screen and the contact sheet on the same baseline. */
+.linger-digital{
+ width:min(88%,max(66%,107svh));margin:clamp(32px,4.2vw,86px) auto 0;
+ display:grid;grid-template-columns:45fr 64fr;align-items:center;gap:10%;
 }
+.linger-digital > *{min-width:0}
+.linger-feed{position:relative}
 @media(max-width:760px){
- .linger-feed{width:100%;margin:22px auto 64px}
+ .linger-digital{display:flex;flex-direction:column;width:100%;gap:clamp(36px,10vw,68px);margin-top:28px}
+ .linger-digital .peach-shop{width:min(79%,40svh)}
+ .linger-feed{width:min(100%,64svh)}
 }
 .linger-feed .post-frame{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5}
 .linger-feed .post-tiles,.linger-feed .post-detail{position:absolute;inset:0;width:100%;height:100%}
@@ -274,3 +287,55 @@ dialog:not(.study) .linger-feed .post-detail{cursor:zoom-out;touch-action:pan-y 
 }
 .linger-feed .post-controls button{min-width:42px;height:42px;font-size:14px;touch-action:manipulation}
 .linger-feed .post-controls button:first-child,.linger-feed .post-controls button:last-child{font-size:21px}
+
+/* The three lenticular prints sit on the same black field as the rest of the case. */
+.linger-pleats{width:min(94%,122svh);margin:clamp(88px,10vw,184px) auto clamp(42px,5.5vw,108px)}
+.pleat-stage{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2%;
+ cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+}
+.pleat-panel{position:relative;aspect-ratio:4/7;pointer-events:none;overflow:hidden}
+.pleat-panel canvas{position:absolute;inset:0;aspect-ratio:4/7;width:100%;height:100%;background:none;transform:none}
+.pleat-control{
+ display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.6vw,32px);
+ width:min(76%,640px);margin:clamp(12px,1.7vw,32px) auto 0;
+}
+.pleat-control button{font-size:clamp(13px,1.05vw,18px);min-height:44px;touch-action:manipulation}
+dialog:not(.study) .pleat-control button:is(:hover,:focus-visible){background:none;color:var(--light);text-decoration:underline;text-underline-offset:.2em}
+.pleat-control input{
+ -webkit-appearance:none;appearance:none;flex:1;min-width:0;margin:0;padding:0;
+ background:linear-gradient(#a5a5a5,#a5a5a5) center/100% 1px no-repeat;
+ cursor:ew-resize;height:44px;border:none;outline-offset:2px;
+}
+.pleat-control input::-webkit-slider-thumb{
+ appearance:none;width:16px;height:16px;border-radius:50%;background:var(--light);border:0;
+}
+.pleat-control input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--light)}
+.linger-pleats.still .pleat-control,.linger-pleats.still canvas{display:none}
+.linger-pleats.still .pleat-stage{pointer-events:none}
+.linger-window{position:relative;isolation:isolate;aspect-ratio:1920/1160;overflow:hidden;container-type:inline-size}
+.linger-window .fascia{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.linger-window picture{
+ position:relative;
+ --sign-patch:radial-gradient(ellipse 11% 7% at 50% 13%,transparent 72%,#000 100%);
+ -webkit-mask-image:var(--sign-patch);mask-image:var(--sign-patch);
+}
+@supports not ((mask-image:radial-gradient(black,transparent)) or (-webkit-mask-image:radial-gradient(black,transparent))){
+ .linger-window picture{visibility:hidden}
+}
+.linger-window .shop-sign{
+ position:absolute;left:50%;top:13%;width:11.8%;height:auto;
+ transform:translate(-50%,-50%);
+ filter:drop-shadow(0 .095cqw 0 #20030d) drop-shadow(.07cqw .16cqw .1cqw #1b060aaa)
+        drop-shadow(.17cqw .32cqw .22cqw #30150b80);
+}
+@media(max-width:760px){
+ .linger-pleats{width:100%;margin:72px auto 34px}
+ .pleat-control{width:93%;gap:12px}
+ .pleat-control input::-webkit-slider-thumb{width:18px;height:18px}
+ .linger-window{aspect-ratio:960/801}
+ .linger-window picture{--sign-patch:radial-gradient(ellipse 13.8% 6.25% at 50% 16.5%,transparent 72%,#000 100%)}
+ .linger-window .shop-sign{width:14.77%;top:16.5%}
+}

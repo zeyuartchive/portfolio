@@ -4,12 +4,20 @@ const stories = {
  linger: {
   title:'Linger', folder:'linger', type:'Branding · Art Direction · 2026',
   copy:'Linger is a seasonal fruit gift for the moment after dinner when no one is quite ready to leave. For this independent project, I turned the net around a piece of fruit into lace for the table.',
+  closing:{
+   message:'Someone takes the last cherry. Someone else starts another story. That extra time together is the gift.',
+   tagline:'Linger. Fruit for the table.'
+  },
   notes:{
    '06':['Brand Identity','The fruit net leaves a faint diamond pattern on the skin of a peach. I used that grid to draw each fruit, curving the lines around its contours and tightening them in the shadows.'],
    'box':['Packaging','Each box holds a scalloped paper doily. Slipped beneath a serving dish, it brings the illustration from the lid to the table.'],
    '08':['Art Direction','A pair of cherries looped over an ear sets the tone for the portraits. A lace glove stands in for the net, and the pale blue of the box becomes the sky.']
   },
   artwork:{
+   '04':['paper',[
+    ['invitation','A pierced gatefold invitation revealing the Sweet Cherry drawing.',1122,1402],
+    ['papers','Three scalloped table papers in burgundy, blue and green.',1122,1402]
+   ]],
    '06':['peach',[
     ['peach','A fine net has pressed shallow diamond-shaped grooves into the fuzzy skin of a white peach.',1086,1448],
     ['wordmark','The Linger wordmark pressed into shell pink paper.',1536,1024]
@@ -31,13 +39,15 @@ const stories = {
    ["07", 1080, 1200, "The three seasonal editions in Comice Pear, Sweet Cherry and White Peach."],
    ["box", 1280, 640, "The Sweet Cherry box in pale blue and burgundy beside two cherries and a silver fork."],
    ["pear", 1280, 1544, "Comice Pear, the autumn edition. A pear tied with a silver ribbon and its pale yellow-green box in sunlight."],
-   ["04", 1360, 1130, "A pierced gatefold invitation and three scalloped table papers, one for each edition."],
+   ["04"],
    ["lift"],
    ["05", 809, 1404, "The printed paper moves from the box to a place beneath the cherry dish."],
    ["08"],
    ["10"],
    ["harvests", 2100, 1350, "Nine posts for Sweet Cherry, White Peach and Comice Pear. Each row shows the fruit, its drawing and its gift box.", 1680],
-   ["11", 1160, 801, "Pleated panels behind the Linger shop window."],
+   ["pleats"],
+   ["11", 1160, 801, "The Linger wordmark above a shop window with three pleated fruit panels."],
+   ["closing"],
    ["12", 1080, 931, "An embroidered Linger signature and a knotted cherry stem on blue linen."]
   ],
   credit:'Independent project by Zeyu Yin, 2026. AI-assisted design with AI-generated imagery and mockups.'
@@ -323,7 +333,10 @@ const lingerPosts=[
  'The Comice Pear gift box in autumn light.'
 ]
 function lingerFeed(picture){
- return `<div class="linger-feed" role="group" aria-label="Seasonal social posts">
+ return `<div class="linger-digital">
+  <img class="peach-shop" width="1215" height="2160" loading="lazy" decoding="async"
+   src="work/linger/art/white-peach-shop.webp" alt="Linger’s mobile gift shop, showing the White Peach edition and its illustrated box.">
+  <div class="linger-feed" role="group" aria-label="Seasonal social posts">
   <div class="post-frame">
    ${picture}
    <div class="post-tiles">${lingerPosts.map((alt,i)=>
@@ -335,6 +348,7 @@ function lingerFeed(picture){
    <button type="button" aria-label="Previous post">←</button>
    <button type="button" aria-label="Show all posts">All posts</button>
    <button type="button" aria-label="Next post">→</button>
+  </div>
   </div>
  </div>`
 }
@@ -408,10 +422,165 @@ function bindLingerFeed(root){
  }
 }
 
+function lingerWindow(photo){
+ // Keep the sign as the original paths at every resolution. Only the metal behind it changes.
+ return `<div class="linger-window">
+  <img class="fascia" src="work/linger/window/fascia.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="">
+  ${photo}
+  <img class="shop-sign" src="work/linger/window/linger.svg" width="843" height="306" loading="lazy" alt="">
+ </div>`
+}
+function lingerPleats(){
+ const fruits=['Sweet Cherry','White Peach','Comice Pear']
+ return `<div class="linger-pleats" role="group" aria-label="A walk past the window">
+   <div class="pleat-stage" data-sun-drag>
+    ${fruits.map((name,i)=>`<div class="pleat-panel">
+     <img width="864" height="1512" loading="lazy" decoding="async" draggable="false"
+      src="work/linger/window/Line${i+1}.webp" alt="${name} on folded paper, with an illustration on one side and a photograph on the other.">
+     <canvas aria-hidden="true" width="864" height="1512"></canvas>
+    </div>`).join('')}
+   </div>
+   <div class="pleat-control">
+    <button type="button" value="-45">Drawing</button>
+    <input type="range" min="-45" max="45" step=".25" value="-45"
+     aria-label="Slide between the three fruit drawings and photographs">
+    <button type="button" value="45">Photograph</button>
+   </div>
+  </div>`
+}
+function bindLingerPleats(root){
+ const section=root.querySelector('.linger-pleats'), stage=section.querySelector('.pleat-stage')
+ const slider=section.querySelector('input')
+ const panels=Array.from(stage.children,el=>{
+  const drawing=el.querySelector('img'), photo=new Image()
+  return {drawing,photo,ctx:el.querySelector('canvas').getContext('2d')}
+ })
+ const folds=18, height=1512, width=864, pitch=width/folds
+ let ready=false, pending=false, played=false, touched=false, disposed=false, visible=false
+ let animation=0, start=0, previous=-1
+ // A right-angle paper fold projects two different face widths as the viewer moves.
+ function draw(angle){
+  slider.value=angle
+  const ratio=(1+Math.tan(angle*Math.PI/180))/2
+  const line=Math.round(pitch*(1-ratio)), skin=pitch-line
+  if(line===previous)return
+  slider.setAttribute('aria-valuetext',line===0?'Photograph':skin===0?'Drawing':Math.round(ratio*100)+'% photograph')
+  if(!ready)return
+  previous=line
+  for(const {drawing,photo,ctx} of panels){
+   if(!line||!skin){ctx.drawImage(line?drawing:photo,0,0);continue}
+   for(let i=0;i<folds;i++){
+    const x=i*pitch
+    ctx.drawImage(drawing,x,0,pitch,height,x,0,line,height)
+    ctx.drawImage(photo,x,0,pitch,height,x+line,0,skin,height)
+    ctx.fillStyle='rgba(28,20,29,'+(.17*Math.sin(ratio*Math.PI))+')'
+    ctx.fillRect(x+line,0,skin,height)
+    ctx.fillStyle='#19030d29'
+    ctx.fillRect(x,0,1,height)
+    ctx.fillStyle='#ffffff49'
+    ctx.fillRect(x+line,0,1,height)
+   }
+  }
+ }
+ function stop(){cancelAnimationFrame(animation);animation=0}
+ function move(angle){
+  touched=true
+  stop()
+  draw(Math.max(-45,Math.min(45,angle)))
+ }
+ function point(e){
+  const rect=stage.getBoundingClientRect()
+  move((e.clientX-rect.left)/rect.width*101-50.5)
+ }
+ // A vertical swipe should scroll the page without moving the artwork.
+ let touchStart=null
+ stage.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  stage.setPointerCapture(e.pointerId)
+  touchStart=e.pointerType==='touch'?e:null
+  if(!touchStart)point(e)
+ }
+ stage.onpointermove=e=>{
+  if(!stage.hasPointerCapture(e.pointerId))return
+  if(touchStart){
+   const dx=Math.abs(e.clientX-touchStart.clientX),dy=Math.abs(e.clientY-touchStart.clientY)
+   if(dx<5||dx<dy)return
+   touchStart=null
+  }
+  point(e)
+ }
+ stage.onpointerup=e=>{if(touchStart&&stage.hasPointerCapture(e.pointerId))point(e);touchStart=null}
+ stage.onpointercancel=()=>{touchStart=null}
+ slider.oninput=()=>move(slider.valueAsNumber)
+ slider.onpointerdown=()=>move(slider.valueAsNumber)
+ section.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight'].includes(e.key))e.stopPropagation()
+  if(e.target===slider&&e.key.startsWith('Arrow')){
+   e.preventDefault()
+   move(slider.valueAsNumber+(['ArrowRight','ArrowUp'].includes(e.key)?3:-3))
+  }
+ }
+ for(const button of section.querySelectorAll('button'))button.onclick=()=>move(Number(button.value))
+ function preview(time){
+  const progress=Math.max(0,Math.min(1,(time-start)/4200))
+  draw(-45*Math.cos(progress*2*Math.PI))
+  if(progress<1)animation=requestAnimationFrame(preview)
+  else animation=0
+ }
+ function sync(){
+  if(disposed||touched||!ready)return
+  if(!visible||document.hidden||document.body.classList.contains('paused')){
+   if(animation){stop();draw(-45)}
+   return
+  }
+  if(played)return
+  played=true
+  start=performance.now()+450
+  animation=requestAnimationFrame(preview)
+ }
+ const preload=new IntersectionObserver(([entry])=>{
+  if(!entry.isIntersecting||pending)return
+  pending=true
+  preload.disconnect()
+  const loads=panels.map(async({drawing,photo,ctx},i)=>{
+   if(!ctx)throw new Error('Canvas unavailable')
+   drawing.loading='eager'
+   photo.src='work/linger/window/Skin'+(i+1)+'.webp'
+   await Promise.all([drawing.decode(),photo.decode()])
+  })
+  Promise.all(loads).then(()=>{
+   if(disposed)return
+   ready=true
+   draw(slider.valueAsNumber)
+   sync()
+  }).catch(()=>{section.classList.add('still')})
+ },{root,rootMargin:'800px 0px'})
+ const exposure=new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting&&entry.intersectionRatio>=.23
+  sync()
+ },{root,threshold:[0,.23]})
+ preload.observe(stage)
+ exposure.observe(stage)
+ document.addEventListener('motion',sync)
+ document.addEventListener('visibilitychange',sync)
+ return ()=>{
+  disposed=true
+  stop()
+  exposure.disconnect()
+  preload.disconnect()
+  document.removeEventListener('motion',sync)
+  document.removeEventListener('visibilitychange',sync)
+ }
+}
+
 function brandPages(story){
  const panels=story.sequence.map(([id,desktopHeight,mobileHeight,alt,desktopWidth=1920,mobileWidth=960],i)=>{
   if(story===stories.glossier && id==='duo')return glossierDuo()
   if(id==='lift')return lingerLift()
+  if(id==='pleats')return lingerPleats()
+  if(id==='closing')return `<div class="brand-note linger-closing">
+   <div><p>${story.closing.message}</p><p>${story.closing.tagline}</p></div>
+  </div>`
   const pair=story.artwork?.[id]
   const file=id+'.webp'
   const load=i===0?'fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"'
@@ -421,6 +590,7 @@ function brandPages(story){
   </picture>`
   if(story===stories.glossier && id==='06')return glossierGuide(picture)
   if(id==='harvests')return lingerFeed(picture)
+  if(story===stories.linger&&id==='11')return lingerWindow(picture)
   if(id==='pear')return picture.replace('<picture>','<picture class="linger-pear">')
   const note=story.notes?.[id]
   if(!note)return picture

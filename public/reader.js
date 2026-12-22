@@ -245,7 +245,8 @@ function show(i,study){
  if(id==='before'&&typeof beforeOne!=='undefined')releaseProject=beforeOne.mount(dialog)
  if(id==='water')releaseProject=bindWaterLoop()
  if(id==='linger'){
-  releaseProject=bindLingerLift(dialog)
+  const lift=bindLingerLift(dialog), pleats=bindLingerPleats(dialog)
+  releaseProject=()=>{lift();pleats()}
   bindLingerFeed(dialog)
  }
  if(typeof openingLayout!=='undefined'){
