@@ -6,12 +6,16 @@ const redirects=new Map(Object.entries(features).flatMap(([id,item])=>(item.from
 const entries=typeof withFolios==="function"?withFolios(collection):collection
 const studies=entries.filter(item=>!item.work&&!redirects.has(item.id))
 const promoted=entries.filter(item=>item.work&&!redirects.has(item.id))
-const projects=[works[1],works[0],...works.slice(2),...promoted.map(item=>[
+const archive=[works[1],works[0],...works.slice(2),...promoted.map(item=>[
  item.id,item.title,item.work.type||'',item.work.cover||item.src,item.work.copy||item.note||'',item.work.media||item.views?.map(view=>view.src)||[item.src]
 ])].filter(([id])=>!Object.hasOwn(features,id))
 for(const [id,item] of Object.entries(features)){
- projects.push([id,item.title,item.type,item.clip?.poster||'work/'+item.folder+'/cover.webp',item.copy])
+ archive.push([id,item.title,item.type,item.clip?.poster||'work/'+item.folder+'/cover.webp',item.copy])
 }
+const byId=new Map(archive.map(item=>[item[0],item]))
+const homeProjects=homeOrder.map(id=>byId.get(id)).filter(Boolean)
+const fragmentIds=new Set(studies.map(item=>item.id))
+const projects=archive.filter(([id])=>!fragmentIds.has(id))
 if(typeof readingOrder!=='undefined'){
  const rank=new Map(readingOrder.map((id,i)=>[id,i]))
  projects.sort(([a],[b])=>(rank.get(a)??Infinity)-(rank.get(b)??Infinity))
@@ -91,9 +95,9 @@ function syncFilms(){visibleFilms.forEach(updateFilm)}
 document.addEventListener('motion',syncFilms)
 document.addEventListener('visibilitychange',syncFilms)
 new MutationObserver(syncFilms).observe(dialog,{attributes:true,attributeFilter:['open']})
-editions.innerHTML=projects.map(([id,title,type,img])=>`<a href="#p/${id}" aria-label="${title}">${cover(id,img)}<span>${title}</span></a>`).join('')
+editions.innerHTML=homeProjects.map(([id,title,type,img])=>`<a href="#p/${id}" aria-label="${title}">${cover(id,img)}<span>${title}</span></a>`).join('')
 observeFilms(editions)
-if(projects.length>9){
+if(homeProjects.length>9){
  editions.classList.add('extended')
  if(typeof rollEditions==='function')rollEditions(editions)
 }
@@ -282,7 +286,11 @@ function route(){
  let [kind,key]=location.hash.slice(1).split('/')
  if(kind==='p'||kind==='f'){
   let study=kind==='f'
-  if(study&&(redirects.has(key)||promoted.some(item=>item.id===key))){
+  // Preserve existing bookmarks and the original home strip links.
+  if(!study&&fragmentIds.has(key)){
+    study=true
+    history.replaceState(history.state,'','#f/'+key)
+  }else if(study&&(redirects.has(key)||promoted.some(item=>item.id===key))){
     key=redirects.get(key)||key
     study=false
     history.replaceState(history.state,'','#p/'+key)

@@ -82,6 +82,49 @@ const singles=[
   alt:'Ten portraits in profile, changing from one face to the next',
   src:'motion-studies/faces.mp4',poster:'motion-studies/faces.jpg'}
 ]
+// Keep the original titles and descriptions in data.js for both the strip
+// and the light table. Panel coordinates refer to the intact 1700×6871 print.
+const fragmentEditions={
+ portrait:{
+  src:'home-video.mp4',poster:'self-frame.jpg',
+  views:[
+   'A blue profile with a yellow eye and pink lips against a grainy green ground.',
+   'White streaks of light cross a blue face with a gold eye.',
+   'Speckled black outlines and rough turquoise marks on a pale ground.',
+   'A charcoal profile with rust-red lips on warm yellow paper.',
+   'A soft blue face with dark hair and pink lips against muted green.',
+   'A blurred blue silhouette with a green eye and luminous magenta lips.',
+   'Loose dark outlines and pale washes of blue, green and pink.',
+   'Jagged blue and green squares surround a coral eye and pink lips.',
+   'A blue profile traced in heavy black strokes against deep green.',
+   'A pale blue profile with a glowing yellow eye on a light green ground.'
+  ].map((alt,i)=>({src:'fragments/portrait/'+String(i+1).padStart(2,'0')+'.png',alt}))
+ },
+ moment:{
+  src:'moment.jpg',
+  views:[
+   [0,1278,'A camera flash reflected in a mirror surrounded by blue contour lines.'],
+   [1335,1195,'A hanging poster with a small mirror and a detail of its folded construction.'],
+   [2588,2272,'A visitor appears inside the blue contours on the mirrored print.'],
+   [4921,1950,'The pink contours surround a reflection beside a blue silhouette.']
+  ].map(([top,height,alt])=>({src:'7_0.jpg',alt,panel:{top,height,width:1700,total:6871}}))
+ }
+}
+// Keep the short cover loop on the strip and the original film in the viewer.
+function kiraFolio({title,folder,type,copy,clip,sequence}){
+ const parts=type.split(' · '),year=parts.pop(),medium=parts.join(' · ')
+ const views=[]
+ let caption=medium
+ for(const row of sequence){
+  if(typeof row==='string'){caption=row;continue}
+  for(const [file,alt] of row.slice(1)){
+   const film=file.endsWith('.mp4')
+   const src='work/'+folder+'/'+file+(film?'':'.webp')
+   views.push({src,alt,caption,thumb:film?clip.poster:src})
+  }
+ }
+ return {id:'kira',title,year,medium,note:copy,src:clip.src,poster:clip.poster,views}
+}
 function withFolios(items){
  const entries=new Map(items.filter(item=>item.id!=='docking').map(item=>[item.id,item]))
  for(const item of folios){
@@ -95,8 +138,15 @@ function withFolios(items){
  }
  // Single images and films use the same viewer as image sequences.
  for(const item of singles)entries.set(item.id,item)
+ for(const [id,title,type,,note] of works){
+  if(!Object.hasOwn(fragmentEditions,id))continue
+  const [medium,year]=type.split(' · ')
+  entries.set(id,{id,title,medium,year,note,...fragmentEditions[id]})
+ }
+ entries.set('kira',kiraFolio(stories.kira))
  const order=['masonry','pocket-archive','identified','hyper','january','identities-blurred-reflected',
-  'doppelganger','familiar-faces','divisionism-wikipamphlet','askance','donors','pictograms','mfa-boston']
+  'doppelganger','familiar-faces','portrait','divisionism-wikipamphlet','askance','donors',
+  'pictograms','mfa-boston','moment','kira']
  const rank=new Map(order.map((id,i)=>[id,i]))
  return Array.from(entries.values(),item=>item.views?item:{
    ...item,views:[{src:item.src,alt:item.alt||item.title}]
@@ -104,16 +154,26 @@ function withFolios(items){
   .sort((a,b)=>(rank.get(a.id)??order.length)-(rank.get(b.id)??order.length))
 }
 
-function folioMarkup({title,year,medium,format,views,poster}){
- const {src,alt}=views[0]
- const art=isFilm(src)
+function folioImage({src,thumb,alt,panel},small=false){
+ const url=small&&thumb?thumb:src
+ const image=`<img src="${url}" alt="${small?'':alt}" fetchpriority="${small?'low':'high'}">`
+ if(!panel)return image
+ // Frame each photograph in the browser, leaving the full print accessible.
+ const {top,height,width,total}=panel
+ return `<span class="folio-panel" style="--ratio:${width/height};--offset:${-100*top/total}%">${image}</span>`
+}
+function folioArt(view,poster){
+ const {src,alt}=view
+ return isFilm(src)
   ? `<video src="${src}" poster="${poster||''}" aria-label="${alt}" controls loop muted playsinline preload="metadata"></video>`
   : `<a href="${src}" target="_blank" rel="noopener" aria-label="Open full-size image in a new tab">
-      <img src="${src}" alt="${alt}">
+      ${folioImage(view)}
      </a>`
- return `<article class="folio">
-  <div class="folio-name"><h2 id="title">${title}</h2>${year?`<span>${year}</span>`:''}</div>
-  <div class="folio-art">${art}</div>
+}
+function folioMarkup({id,title,year,medium,format,note,views,poster}){
+ return `<article class="folio" data-folio="${id}">
+  <div class="folio-name"><h2 id="title">${title}</h2>${year?`<span>${year}</span>`:''}${note?`<p>${note}</p>`:''}</div>
+  <div class="folio-art">${folioArt(views[0],poster)}</div>
   <div class="folio-spec"><span>${medium||''}</span>${format?'<span>'+format+'</span>':''}</div>
   ${views.length>1?folioControls(title,views):''}
  </article>`
@@ -121,7 +181,11 @@ function folioMarkup({title,year,medium,format,views,poster}){
 
 function folioControls(title,views){
  return `  <div class="folio-controls" role="group" aria-label="Images of ${title}">
-   <div class="folio-thumbs">${views.map(({thumb,alt},i)=>`<button aria-label="View ${num(i)} — ${alt}" aria-pressed="${!i}"><img src="${thumb}" alt=""></button>`).join('')}</div>
+   <div class="folio-thumbs">${views.map((view,i)=>{
+    const film=isFilm(view.src)
+    const play=film?'<span class="film-play" aria-hidden="true"></span>':''
+    return `<button aria-label="${film?'View film':'View'} ${num(i)} — ${view.alt}" aria-pressed="${!i}">${folioImage(view,true)}${play}</button>`
+   }).join('')}</div>
    <div class="folio-count">
     <span role="status" aria-live="polite" aria-atomic="true"></span>
     <button aria-label="Previous image">←</button><button aria-label="Next image">→</button>
@@ -129,17 +193,23 @@ function folioControls(title,views){
   </div>`
 }
 
-function bindFolio({views}){
+function bindFolio({views,poster}){
  if(views.length<2)return
- const art=$('.folio-art a'),img=art.querySelector('img'),buttons=all('.folio-thumbs button')
+ const stage=$('.folio-art'),buttons=all('.folio-thumbs button')
  const [prev,next]=all('.folio-count button')
  const count=$('.folio-count span')
  let active=0
  function select(index){
+  const previous=active
   active=(index+views.length)%views.length
   const current=views[active]
-  img.src=art.href=current.src
-  img.alt=current.alt
+  if(previous!==active){
+   stage.querySelector('video')?.pause()
+   stage.innerHTML=folioArt(current,poster)
+   if(current.caption)$('.folio-spec span').textContent=current.caption
+   const video=stage.querySelector('video')
+   if(video&&!document.body.classList.contains('paused'))video.play().catch(()=>{})
+  }
   count.textContent=num(active)+' / '+number(views.length)
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',i===active))
  }
@@ -148,7 +218,7 @@ function bindFolio({views}){
  prev.onclick=()=>select(active-1)
  next.onclick=()=>select(active+1)
  const navigate=e=>{
-  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+  if(e.target.closest('video')||!['ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault()
   e.stopPropagation()
   select(active+(e.key==='ArrowLeft'?-1:1))
@@ -158,9 +228,10 @@ function bindFolio({views}){
  $('#dismiss').onkeydown=navigate
  // Native vertical scrolling and pinch zoom stay available on touch screens.
  let start=null
- const stage=$('.folio-art')
  stage.addEventListener('touchstart',e=>{
-  start=e.touches.length===1?e.touches[0]:null
+  const film=e.target.closest('video')
+  const onControls=film&&e.touches[0]?.clientY>film.getBoundingClientRect().bottom-54
+  start=e.touches.length===1&&!onControls?e.touches[0]:null
  },{passive:true})
  // Claim horizontal swipes before the browser starts a fling, which can
  // otherwise consume the next tap on Close. Leave vertical movement alone.

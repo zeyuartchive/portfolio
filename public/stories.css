@@ -38,6 +38,9 @@ dialog:not(.study) .intro .copy p{font-size:clamp(15px,1.27vw,29px);letter-spaci
 .story .offset{grid-template-columns:5fr 7fr;align-items:end}
 .story .reverse{grid-template-columns:7fr 5fr;align-items:start}
 .story .offset{margin-bottom:var(--gap)}
+.story .surface-stills{width:min(86%,1470px);grid-template-columns:11fr 9fr;align-items:end}
+.story .surface-prints{width:min(90%,1500px);grid-template-columns:1.12fr 1fr;align-items:start;gap:clamp(24px,5vw,100px)}
+.story .surface-prints .story-image:last-child{margin-top:22%}
 .story figure:last-child{margin-bottom:0}
 .story.glossier picture{display:block}
 /* Match the two full artwork heights while keeping their original aspect ratios. */
@@ -51,6 +54,9 @@ dialog:not(.study) .intro .copy p{font-size:clamp(15px,1.27vw,29px);letter-spaci
  .story .offset,.story .reverse{grid-template-columns:1fr;justify-items:end;gap:var(--space)}
  .story .offset{margin-bottom:var(--space)}
  .story .offset .story-image:first-child,.story .reverse .story-image:last-child{width:76%;justify-self:start}
+ .story .surface-stills,.story .surface-prints{width:100%;grid-template-columns:1fr;gap:var(--gap)}
+ .story .surface-stills .story-image:last-child,.story .surface-prints .story-image:last-child{margin:0;width:80%;justify-self:end}
+ .story .surface-prints .story-image:first-child{width:92%}
 }
 
 /* Keep the player and its controls above the fixed project navigation. */
@@ -73,6 +79,9 @@ dialog:not(.study) .intro .copy p{font-size:clamp(15px,1.27vw,29px);letter-spaci
 #editions.extended a:is(:hover,:focus-visible)::after{content:"";position:absolute;inset:100% 0 -10px}
 #editions.extended img,#editions.extended video.preview{
  width:auto;height:clamp(58px,min(12.5svh,8vw),164px);max-width:none;max-height:none;object-fit:contain
+}
+#editions.extended img.poster-fade{
+ position:absolute;left:0;top:50%;transform:translateY(-50%);box-shadow:none;pointer-events:none
 }
 @media(max-width:760px){
  #editions.extended img,#editions.extended video.preview{height:clamp(64px,17vw,94px)}

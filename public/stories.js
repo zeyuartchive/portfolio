@@ -69,9 +69,21 @@ const stories = {
   copy:'When I photograph my friend Yingxuan, I recognize my own gestures in the way she holds her hands or looks back over her shoulder. We’ve spent enough time together that I’ve lost track of who borrowed what from whom.',
   sequence:[
    ['lead', ['cherries','Two red cherries clipped into Yingxuan’s hair above a laptop',2000,1500]],
+   ['surface-stills',
+    ['berries','Strawberries, lychees and a bottle of perfume on a dressing table',1800,1350,'44vw'],
+    ['skincare','A row of skincare bottles with red, silver and yellow caps',1800,1350,'36vw']],
    ['offset', ['city','Yingxuan stretches her arms out against a city skyline',1500,1125], ['silhouette','Profile in a dark cap between two buildings',1500,1125]],
    ['reverse', ['hands','A black scarf loops around both wrists',1500,1125], ['machine','Yingxuan in a black cap at a machine',1500,1125]],
-   ['small', ['print','A hand holds a print of the wrist photograph up to the light',1500,978]],
+   ['surface-prints',
+    ['print','A hand holds a print of the wrist photograph up to the light',1500,978],
+    ['keepsakes','A small photograph beside a red pencil and a wooden comb',1800,1350,'38vw']],
+   ['pair',
+    ['trainers','Silver running shoes lying toe to heel on the floor',1800,1350,'46vw'],
+    ['heels','White heels tipped on their sides beside a single pearl earring',1800,1350,'46vw']],
+   ['lead', ['hallway','A figure carrying a blue bag casts a sharp hand shadow on the hallway wall',2400,1800,'min(76vw, 1300px)']],
+   ['pair',
+    ['glasses','Two hands holding drinks filled with ice beside bottles on the counter',1800,1350,'46vw'],
+    ['cake','A fork poised over a strawberry cream cake on a patterned plate',1800,1350,'46vw']],
    ['lead', ['chair','Yingxuan looks back from a yellow chair at night',2000,1435]]
   ]
  },
@@ -168,9 +180,9 @@ const stories = {
   ]
  }
 }
-const readingOrder=['linger','glossier','almost-scarf','surface-protocols','multiple-formats','before','resistance','gardner','lost-and-not-found','water','objects-that-laugh','becoming-50-times','kira','ai-u','moment','error','portrait']
+const readingOrder=['linger','glossier','almost-scarf','surface-protocols','multiple-formats','before','resistance','gardner','lost-and-not-found','water','ai-u','becoming-50-times','objects-that-laugh','error']
 
-function storyMedia(story,[file,alt,width=1200,height=1600]){
+function storyMedia(story,[file,alt,width=1200,height=1600,sizes]){
  if(typeof file==='number'){
   const smallPrint=[153,155,157,159,161,163,206,208,210,212,228].includes(file)
   if(file!==178){
@@ -185,7 +197,8 @@ function storyMedia(story,[file,alt,width=1200,height=1600]){
   return `<video ${size} controls muted loop playsinline preload="metadata" aria-label="${alt}" poster="${story.clip.poster}" src="${folder+file}"></video>`
  }
  const src=file.includes('.')?file:folder+file+'.webp'
- return `<div class="story-image"><img ${size} loading="lazy" decoding="async" alt="${alt}" src="${src}"></div>`
+ const sources=sizes?` srcset="${folder+file}-sm.webp 960w, ${src} ${width}w" sizes="(max-width:760px) 94vw, ${sizes}"`:''
+ return `<div class="story-image"><img ${size} loading="lazy" decoding="async" alt="${alt}"${sources} src="${src}"></div>`
 }
 // Align the same 15 × 19 unit construction to the two independently drawn panels.
 function glossierDuo(){
@@ -437,9 +450,46 @@ const openingLayout=new ResizeObserver(()=>{
  opening.style.setProperty('--opening-height',Math.max(dialog.clientHeight*.38,height-24)+'px')
 })
 
+// Only the single posters in each series belong on the home strip.
+// The existing thumbnail is the first poster and the reduced-motion still.
+function cyclePosters(strip,id,layout,interval){
+ const card=strip.querySelector('a[href="#p/'+id+'"]')
+ const cover=card?.querySelector('img')
+ if(!cover)return
+ const {folder,sequence}=stories[id]
+ const posters=sequence.filter(row=>row[0]===layout).flatMap(row=>row.slice(1))
+ const urls=[cover.getAttribute('src'),...posters.slice(1).map(([name])=>'work/'+folder+'/strip/'+name+'.webp')]
+ let index=0,visible=false,timer
+ const next=new Image()
+ next.fetchPriority='low'
+ function sync(){
+  clearTimeout(timer)
+  if(!visible||document.hidden||dialog.open||document.body.classList.contains('paused'))return
+  const upcoming=(index+1)%urls.length
+  next.src=urls[upcoming]
+  timer=setTimeout(()=>{
+   if(next.complete&&next.naturalWidth){
+    const previous=cover.cloneNode()
+    previous.className='poster-fade'
+    cover.after(previous)
+    cover.src=urls[upcoming]
+    previous.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'}).onfinish=()=>previous.remove()
+    index=upcoming
+   }
+   sync()
+  },interval)
+ }
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(card)
+ new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']})
+ document.addEventListener('motion',sync)
+ document.addEventListener('visibilitychange',sync)
+}
+
 // Move the overflow into view without cloning links or making keyboard users
 // tab through duplicates. Touch and wheel input always take priority.
 function rollEditions(strip){
+ cyclePosters(strip,'multiple-formats','trio',1600)
+ cyclePosters(strip,'resistance','four',2100)
  let inView=false,frame=0,last=0,offset=0,direction=1,hold=0,hover=false
  function fitTitles(){
   for(const title of strip.querySelectorAll('a:is(:hover,:focus-visible) span')){

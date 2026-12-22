@@ -1,5 +1,11 @@
-// The archive order lives in stories.js. Each work appears once in All and
-// can be found under either of its disciplines.
+// The home strip has its own sequence, independent of Work and Fragments.
+const homeOrder=[
+ 'linger','glossier','almost-scarf','surface-protocols','multiple-formats',
+ 'before','resistance','gardner','lost-and-not-found','water','objects-that-laugh',
+ 'becoming-50-times','kira','ai-u','moment','error','portrait'
+]
+
+// Work filters. The order in the index is set in stories.js.
 const disciplines={
  branding:'Branding',
  'art-direction':'Art Direction',

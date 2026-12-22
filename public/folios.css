@@ -14,6 +14,13 @@ dialog .folio-art :is(img,video){width:auto;height:auto;max-width:100%;max-heigh
 .folio-name,.folio-spec{font:450 clamp(12px,.94vw,17px)/1.35 Inter,sans-serif;letter-spacing:-.025em}
 .folio-name{grid-area:1/2;align-self:start;margin-top:clamp(16px,5.5svh,85px)}
 .folio-name h2{font:inherit;letter-spacing:inherit;margin:0;background:var(--y);padding:.1em .28em}
+.folio-name:has(p){flex-wrap:wrap}
+.folio-name p{margin:0;flex:0 0 100%;text-wrap:pretty;line-height:1.4}
+.folio-panel{display:block;overflow:hidden;aspect-ratio:var(--ratio);width:100%}
+.folio-art a:has(.folio-panel){width:100%;justify-content:center}
+.folio-art .folio-panel{max-width:calc(var(--art-height) * var(--ratio))}
+.folio-thumbs .folio-panel{max-width:calc(clamp(44px,7.4svh,110px) * var(--ratio))}
+dialog.study .folio .folio-panel img{width:100%;height:auto;max-height:none;transform:translateY(var(--offset))}
 .folio-spec{grid-area:2/2;border-top:1px solid #16161655;padding-top:9px;align-self:end}
 .folio-spec span+span{white-space:nowrap}
 .folio-controls{grid-area:3/2;align-self:start;min-width:0;margin-top:clamp(20px,8svh,120px)}
@@ -23,6 +30,18 @@ dialog.study .folio-thumbs button{min-width:0;flex:0 1 16%;display:grid;place-it
 dialog.study .folio-thumbs img{width:100%;height:auto;max-height:clamp(44px,7.4svh,110px);object-fit:contain}
 .folio-thumbs button::after{content:'';position:absolute;inset:calc(100% + 5px) 0 auto;height:4px}
 .folio-thumbs button[aria-pressed=true]::after,.folio-thumbs button:is(:hover,:focus-visible)::after{background:var(--y)}
+.folio[data-folio="portrait"] .folio-thumbs{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px;
+}
+.folio[data-folio="portrait"] .folio-thumbs button{width:100%}
+.folio[data-folio="portrait"] .folio-thumbs img{max-height:clamp(42px,8svh,96px)}
+.folio-thumbs .film-play{
+ position:absolute;display:grid;place-items:center;border-radius:50%;pointer-events:none;
+ width:19px;height:19px;background:#111c
+}
+.folio-thumbs .film-play::before{content:'';margin-left:2px;border:4px solid transparent;border-left:6px solid white;border-right:none}
+.folio[data-folio="kira"] .folio-art video{width:100%;aspect-ratio:16/9}
+.folio[data-folio="kira"] .folio-spec{min-height:2.5em;align-items:flex-start}
 .folio-count{margin-top:11px;gap:4px}
 .folio-count span{font:12px 'Courier New',monospace;margin-right:auto;letter-spacing:-.025em}
 dialog.study .folio-count button{font:400 21px/1 Inter,sans-serif;min-width:38px}
@@ -38,6 +57,10 @@ dialog.study .folio-count button{font:400 21px/1 Inter,sans-serif;min-width:38px
  .folio-thumbs{gap:7px}
  dialog.study .folio-thumbs button{flex-basis:14%;min-height:39px}
  dialog.study .folio-thumbs img{max-height:47px}
+ .folio[data-folio="portrait"]{--art-height:min(44svh,92vw)}
+ .folio[data-folio="portrait"] .folio-thumbs img{max-height:clamp(35px,6svh,62px)}
+ .folio[data-folio="kira"]{--art-height:min(43svh,110vw)}
+ .folio-thumbs .folio-panel{max-width:calc(47px * var(--ratio))}
  .folio-count{margin-top:7px}
 }
 @media(min-width:761px) and (orientation:portrait){
